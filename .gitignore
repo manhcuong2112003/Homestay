@@ -16,3 +16,14 @@ Thumbs.db
 # Temporary scratch scripts & logs
 *.log
 check_user_data.py
+
+# Sensitive information
+.env
+ACCOUNTS.txt
+
+# Test outputs & scripts
+*.xlsx
+Testing_Report.md
+
+# Uploaded files
+src/main/resources/static/uploads/
