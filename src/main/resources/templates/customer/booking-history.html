@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+<head>
+    <title>Lịch Sử Đặt Phòng - SANG Homestay</title>
+</head>
+<body>
+    <div id="content" class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="brand-font text-navy mb-1"><i class="bi bi-journal-bookmark me-2 text-warning"></i> Lịch Sử Đặt Phòng</h2>
+                <p class="text-muted small mb-0">Theo dõi trạng thái các đơn đặt phòng và đánh giá dịch vụ</p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-main overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-navy text-white">
+                        <tr>
+                            <th class="py-3 px-4">Mã Đơn</th>
+                            <th class="py-3">Chi Tiết Đặt</th>
+                            <th class="py-3">Ngày Check-in / Out</th>
+                            <th class="py-3">Tổng Tiền</th>
+                            <th class="py-3 text-center">Trạng Thái</th>
+                            <th class="py-3 text-end px-4">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="b : ${bookings}">
+                            <td class="px-4 fw-bold text-navy" th:text="${b.bookingCode}">BK-123</td>
+                            <td>
+                                <div class="fw-bold" th:if="${#lists.size(b.details) > 0}" th:text="${b.details[0].room.homestay.name}">Homestay</div>
+                                <div class="small text-muted" th:if="${#lists.size(b.details) > 0}" th:text="${b.details[0].room.name}">Phòng</div>
+                            </td>
+                            <td class="small">
+                                <div th:text="${b.checkInDate} + ' -> ' + ${b.checkOutDate}">Check-in/out</div>
+                                <div class="text-muted" th:text="${b.totalNights} + ' Đêm'">1 Đêm</div>
+                            </td>
+                            <td class="fw-bold text-gold" th:text="${#numbers.formatDecimal(b.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">1.850.000 VNĐ</td>
+                            <td class="text-center">
+                                <span class="badge px-3 py-2 rounded-pill" 
+                                      th:classappend="${b.status == 'CONFIRMED'} ? 'bg-success' : (${b.status == 'PENDING'} ? 'bg-warning text-dark' : 'bg-danger')"
+                                      th:text="${b.status}">CONFIRMED</span>
+                            </td>
+                            <td class="text-end px-4">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a th:href="@{'/bookings/invoice/' + ${b.bookingCode}}" class="btn btn-outline-dark btn-sm rounded-pill"><i class="bi bi-printer me-1"></i> In Hóa Đơn</a>
+                                    
+                                    <button th:if="${b.status == 'CONFIRMED' || b.status == 'COMPLETED'}" type="button" class="btn btn-gold btn-sm rounded-pill" data-bs-toggle="modal" th:data-bs-target="'#reviewModal-' + ${b.id}">
+                                        <i class="bi bi-star me-1"></i> Đánh Giá
+                                    </button>
+
+                                     <button th:if="${b.status == 'PENDING' || b.status == 'CONFIRMED'}" type="button" class="btn btn-outline-danger btn-sm rounded-pill" data-bs-toggle="modal" th:data-bs-target="'#cancelModal-' + ${b.id}">
+                                        <i class="bi bi-x-circle me-1"></i> Yêu Cầu Hủy
+                                     </button>
+                                </div>
+
+                                <!-- Cancellation Safety Modal -->
+                                <div th:if="${b.status == 'PENDING' || b.status == 'CONFIRMED'}" class="modal fade text-start" th:id="'cancelModal-' + ${b.id}" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content rounded-main border-0 shadow-lg">
+                                            <div class="modal-header bg-navy text-white">
+                                                <h5 class="modal-title brand-font fs-5 text-warning"><i class="bi bi-shield-exclamation me-2"></i> Quy Trình Hủy Phòng An Toàn</h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body p-4 text-start">
+                                                <div class="alert alert-warning border-0 rounded-main p-3 mb-3">
+                                                    <div class="fw-bold text-navy mb-1"><i class="bi bi-shield-check text-success me-1"></i> Khẩu hiệu hỗ trợ khách hàng:</div>
+                                                    <div class="small text-dark">
+                                                        <i>"Để đảm bảo an toàn tuyệt đối và quyền lợi hoàn tiền / đổi lịch tốt nhất cho Quý khách, khi có nhu cầu hủy phòng <b>Mã Đơn <span th:text="${b.bookingCode}">BK-123</span></b>, cách an toàn nhất là liên hệ trực tiếp <b>Chuyên Viên Tư Vấn Hỗ Trợ 24/7</b>!"</i>
+                                                    </div>
+                                                </div>
+
+                                                <div class="bg-light p-3 rounded mb-3 border small">
+                                                    <div><b>Mã đơn đặt:</b> <span class="text-primary fw-bold" th:text="${b.bookingCode}">BK-123</span></div>
+                                                    <div><b>Thời gian:</b> <span th:text="${b.checkInDate} + ' đến ' + ${b.checkOutDate}">Check-in/out</span></div>
+                                                    <div><b>Hotline / Zalo Tư Vấn Hỗ Trợ:</b> <a href="tel:0912345678" class="fw-bold text-success">0912.345.678</a></div>
+                                                    <div><b>Email Hỗ Trợ:</b> vincent.hym.3@gmail.com</div>
+                                                </div>
+
+                                                <p class="small text-muted mb-3">Quý khách vẫn có thể tự khởi gửi yêu cầu hủy trực tuyến bên dưới. Chuyên viên tư vấn sẽ gọi điện xác nhận trong vòng 15 phút.</p>
+
+                                                <form th:action="@{'/bookings/cancel/' + ${b.id}}" method="post">
+                                                    <button type="submit" class="btn btn-danger w-100 py-2 fw-bold rounded-pill">
+                                                        <i class="bi bi-check-circle me-1"></i> XÁC NHẬN GỬI YÊU CẦU HỦY
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Review Modal -->
+                                <div th:if="${b.status == 'CONFIRMED' || b.status == 'COMPLETED'}" class="modal fade text-start" th:id="'reviewModal-' + ${b.id}" tabindex="-1">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content rounded-main">
+                                            <div class="modal-header bg-navy text-white">
+                                                <h5 class="modal-title brand-font text-gold">Viết Đánh Giá Homestay</h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body p-4">
+                                                <form th:action="@{/bookings/review/add}" method="post">
+                                                    <input type="hidden" name="bookingId" th:value="${b.id}" />
+                                                    <input type="hidden" name="homestayId" th:value="${b.details[0].room.homestay.id}" />
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label font-weight-bold">Chấm điểm sao (1 - 5 Sao)</label>
+                                                        <select name="rating" class="form-select" required>
+                                                            <option value="5">⭐⭐⭐⭐⭐ (5/5 Excelente - Tuyệt vời)</option>
+                                                            <option value="4">⭐⭐⭐⭐ (4/5 Rất tốt)</option>
+                                                            <option value="3">⭐⭐⭐ (3/5 Bình thường)</option>
+                                                            <option value="2">⭐⭐ (2/5 Chưa hài lòng)</option>
+                                                            <option value="1">⭐ (1/5 Rất kém)</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="mb-4">
+                                                        <label class="form-label font-weight-bold">Bình luận cảm nhận</label>
+                                                        <textarea name="comment" class="form-control" rows="4" placeholder="Chia sẻ trải nghiệm của bạn tại SANG Homestay..." required></textarea>
+                                                    </div>
+
+                                                    <button type="submit" class="btn btn-gold w-100 py-2">GỬI ĐÁNH GIÁ</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(bookings)}">
+                            <td colspan="6" class="text-center py-5 text-muted">Chưa có đơn đặt phòng nào. <a th:href="@{/homestays}" class="text-gold fw-bold ms-1">Khám phá ngay</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

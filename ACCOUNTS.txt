@@ -1,0 +1,66 @@
+============================================================================
+           DANH SÁCH TÀI KHOẢN & MẬT KHẨU HỆ THỐNG SANG HOMESTAY
+============================================================================
+
+Website Khách Hàng : http://localhost:8080
+Trang Quản Trị Admin : http://localhost:8080/admin
+
+----------------------------------------------------------------------------
+1. TÀI KHOẢN QUẢN TRỊ VIÊN HỆ THỐNG (ADMIN CHÍNH 1)
+----------------------------------------------------------------------------
+- Vai trò           : Quản trị viên hệ thống (ROLE_ADMIN, ROLE_CUSTOMER)
+- Tên đăng nhập     : vincent_admin
+- Email nhận thông báo: vincent.hym.3@gmail.com
+- Mật khẩu          : password123
+- Quyền hạn         : Nhận Email thông báo thời gian thực khi có biến động
+                      data (Đăng ký mới, Đổi mật khẩu, Đặt phòng, Hủy phòng).
+                      Quản lý toàn bộ hệ thống Admin Dashboard.
+
+----------------------------------------------------------------------------
+2. TÀI KHOẢN QUẢN TRỊ VIÊN MẶC ĐỊNH (ADMIN CHÍNH 2)
+----------------------------------------------------------------------------
+- Vai trò           : Quản trị viên hệ thống (ROLE_ADMIN, ROLE_CUSTOMER)
+- Tên đăng nhập     : admin
+- Email             : admin@sanghomestay.vn
+- Mật khẩu          : password123
+
+----------------------------------------------------------------------------
+3. TÀI KHOẢN KHÁCH HÀNG MẪU 1 (CUSTOMER 1)
+----------------------------------------------------------------------------
+- Vai trò           : Khách hàng (ROLE_CUSTOMER)
+- Tên đăng nhập     : customer1
+- Email             : nguyen.van.a@gmail.com
+- Mật khẩu          : password123
+- Họ và tên         : Nguyễn Văn A
+- Số điện thoại     : 0912345678
+- Quyền hạn         : Đặt phòng, Nhận Email Welcome + File PDF Hóa đơn, 
+                      Gửi mã OTP 1 Phút đổi mật khẩu, Trò chuyện cùng AI.
+
+----------------------------------------------------------------------------
+3.1. TÀI KHOẢN KHÁCH HÀNG CƯỜNG VŨ (CUONG VU)
+----------------------------------------------------------------------------
+- Vai trò           : Khách hàng (ROLE_CUSTOMER)
+- Tên đăng nhập     : vmc211.hym_ffc0
+- Email             : vmc211.hym@gmail.com
+- Mật khẩu          : password123
+- Họ và tên         : Cường Vũ
+- Lịch sử đặt phòng : 4 lần đặt phòng (Tổng hóa đơn 7.6M < 8 triệu VNĐ)
+
+----------------------------------------------------------------------------
+4. ĐĂNG NHẬP / ĐĂNG KÝ QUA GOOGLE OAUTH2
+----------------------------------------------------------------------------
+- Tính năng         : Nút "Đăng nhập bằng Google" tại /login & /register
+- Luồng hoạt động   : Tự động lấy Email & Name từ Google, khởi tạo tài khoản 
+                      khách hàng, gửi Email Chào mừng + Thông báo cho Admin 
+                      vincent.hym.3@gmail.com.
+
+----------------------------------------------------------------------------
+5. THÔNG TIN CƠ SỞ DỮ LIỆU MYSQL (DATABASE CONFIG)
+----------------------------------------------------------------------------
+- Tên Database      : sang_homestay_db
+- Host / Port       : localhost:3306
+- Username          : root
+- Password          : admin
+============================================================================
+861465402764-ahhqe3p1f87jm0g3vb1gpjiit0j7ma52.apps.googleusercontent.com
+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

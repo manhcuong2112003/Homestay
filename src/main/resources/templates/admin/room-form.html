@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/layout/admin-base :: adminLayout(~{::title}, ~{::#content})}">
+<head>
+    <title>Thêm Phòng Mới - SANG Admin</title>
+</head>
+<body>
+    <div id="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="brand-font text-navy mb-0">Thêm / Chỉnh Sửa Phòng Cho Thuê</h3>
+            <a th:href="@{/admin/rooms}" class="btn btn-outline-dark btn-sm"><i class="bi bi-arrow-left me-1"></i> Quay lại</a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-main p-4 bg-white">
+            <form th:action="@{/admin/rooms/save}" th:object="${room}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Thuộc Homestay</label>
+                    <select th:field="*{homestay.id}" class="form-select" required>
+                        <option th:each="h : ${homestays}" th:value="${h.id}" th:text="${h.name}"></option>
+                    </select>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold">Mã Số Phòng</label>
+                        <input type="text" th:field="*{roomNumber}" class="form-control" placeholder="P101" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold">Loại Phòng</label>
+                        <select th:field="*{roomType.id}" class="form-select" required>
+                            <option th:each="rt : ${roomTypes}" th:value="${rt.id}" th:text="${rt.name}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Tên Hiển Thị Phòng</label>
+                    <input type="text" th:field="*{name}" class="form-control" placeholder="Deluxe Mountain View Suite" required />
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label font-weight-bold">Giá Thuê / Đêm (VNĐ)</label>
+                        <input type="number" th:field="*{pricePerNight}" class="form-control" placeholder="1850000" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label font-weight-bold">Sức Chứa Khách</label>
+                        <input type="number" th:field="*{capacity}" class="form-control" value="2" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label font-weight-bold">Diện Tích (m²)</label>
+                        <input type="number" th:field="*{areaSqm}" class="form-control" value="45" />
+                    </div>
+                </div>
+
+                <!-- Room Image Upload Section -->
+                <div class="card border p-3 bg-light rounded-main mb-4">
+                    <h5 class="brand-font text-navy mb-3"><i class="bi bi-image me-2 text-warning"></i> Thêm Hình Ảnh Phòng</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold small">Cách 1: Tải lên tập tin hình ảnh từ máy tính</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                    </div>
+
+                    <div>
+                        <label class="form-label font-weight-bold small">Cách 2: Đường dẫn hình ảnh URL (hoặc ảnh có sẵn)</label>
+                        <input type="text" name="imageUrl" class="form-control" placeholder="/images/rooms/room-dalat-1.jpg" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">Mô Tả Tiện Nghi Phòng</label>
+                    <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-gold px-4">LƯU THÔNG TIN PHÒNG & HÌNH ẢNH</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

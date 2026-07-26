@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hóa Đơn Đặt Phòng - SANG Homestay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="bg-light py-5">
+    <div class="container" style="max-width: 800px;">
+        <div class="no-print mb-4 d-flex justify-content-between align-items-center">
+            <a th:href="@{/bookings/history}" class="btn btn-outline-dark btn-sm rounded-pill"><i class="bi bi-arrow-left me-1"></i> Lịch Sử Đặt Phòng</a>
+            <button onclick="window.print();" class="btn btn-gold btn-sm rounded-pill px-4"><i class="bi bi-printer me-1"></i> In Hóa Đơn (Print PDF)</button>
+        </div>
+
+        <div class="card border-0 shadow-lg rounded-main p-5 bg-white">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-4 mb-4">
+                <div>
+                    <h2 class="brand-font text-gold mb-1"><i class="bi bi-gem"></i> SANG HOMESTAY</h2>
+                    <p class="small text-muted mb-0">Experience Serenity, Authentic, Noble & Grace</p>
+                </div>
+                <div class="text-end">
+                    <h4 class="brand-font text-navy mb-0">HÓA ĐƠN ĐẶT PHÒNG</h4>
+                    <div class="text-muted small" th:text="'Mã: ' + ${booking.bookingCode}">Mã đơn</div>
+                    <div class="text-muted small" th:text="'Ngày tạo: ' + ${#temporals.format(booking.createdAt, 'dd/MM/yyyy HH:mm')}">Ngày</div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-6">
+                    <h6 class="text-uppercase text-muted small fw-bold">THÔNG TIN KHÁCH HÀNG:</h6>
+                    <div class="fw-bold text-navy" th:text="${booking.customerName}">Tên Khách</div>
+                    <div class="small text-muted" th:text="'Email: ' + ${booking.customerEmail}">Email</div>
+                    <div class="small text-muted" th:text="'SĐT: ' + ${booking.customerPhone}">SĐT</div>
+                </div>
+                <div class="col-6 text-end">
+                    <h6 class="text-uppercase text-muted small fw-bold">THỜI GIÁN LƯU TRÚ:</h6>
+                    <div class="fw-bold text-navy" th:text="'Check-in: ' + ${booking.checkInDate}">Check-in</div>
+                    <div class="fw-bold text-navy" th:text="'Check-out: ' + ${booking.checkOutDate}">Check-out</div>
+                    <div class="small text-muted" th:text="'Tổng số đêm: ' + ${booking.totalNights} + ' đêm'">1 đêm</div>
+                </div>
+            </div>
+
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Phòng / Homestay</th>
+                            <th class="text-center">Đơn Giá / Đêm</th>
+                            <th class="text-center">Số Đêm</th>
+                            <th class="text-end">Thành Tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="d : ${booking.details}">
+                            <td>
+                                <div class="fw-bold text-navy" th:text="${d.room.homestay.name}">Homestay</div>
+                                <div class="small text-muted" th:text="${d.room.name}">Phòng</div>
+                            </td>
+                            <td class="text-center" th:text="${#numbers.formatDecimal(d.pricePerNight, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">1.850.000 VNĐ</td>
+                            <td class="text-center" th:text="${booking.totalNights}">1</td>
+                            <td class="text-end fw-bold" th:text="${#numbers.formatDecimal(d.subtotal, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">1.850.000 VNĐ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card bg-light p-3 rounded-main border mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Tổng Giá Gốc Ban Đầu:</span>
+                    <span class="fw-bold text-dark" th:text="${#numbers.formatDecimal(booking.originalPrice != null ? booking.originalPrice : booking.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">3.700.000 VNĐ</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 text-danger" th:if="${booking.promotionCode != null}">
+                    <span><i class="bi bi-ticket-perforated-fill me-1"></i> Voucher Áp Dụng (<b th:text="${booking.promotionCode}">WELCOME10</b> - Giảm <span th:text="${booking.discountPercent}">10</span>%):</span>
+                    <span class="fw-bold" th:text="'- ' + ${#numbers.formatDecimal(booking.discountAmount, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">- 370.000 VNĐ</span>
+                </div>
+                <hr class="my-2">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-success px-3 py-2" th:if="${booking.payment != null}" th:text="'ĐÃ THANH TOÁN (' + ${booking.payment.paymentMethod} + ')'">ĐÃ THANH TOÁN</span>
+                        <span class="badge bg-warning text-dark px-3 py-2" th:unless="${booking.payment != null}">CHỜ THANH TOÁN</span>
+                    </div>
+                    <div class="text-end">
+                        <span class="text-muted me-2 fs-6">TỔNG THỰC THU:</span>
+                        <span class="fs-4 font-weight-bold text-gold" th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">3.330.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5 pt-3 border-top text-muted small">
+                Cảm ơn Quý khách đã tin tưởng dịch vụ nghỉ dưỡng SANG Homestay!
+            </div>
+        </div>
+    </div>
+</body>
+</html>

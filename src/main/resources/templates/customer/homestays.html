@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+<head>
+    <title>Danh Sách Homestay - SANG Homestay</title>
+</head>
+<body>
+    <div id="content" class="container py-5">
+        <!-- Search & Filter Bar (Rich Multi-Criteria Filtering) -->
+        <div class="sang-filter-card mb-4">
+            <form th:action="@{/homestays}" method="get" class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label"><i class="bi bi-search me-1 text-warning"></i> Từ khóa tìm kiếm</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="keyword" th:value="${keyword}" class="form-control border-start-0" placeholder="Tên Homestay, địa chỉ..." />
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label"><i class="bi bi-geo-alt-fill me-1 text-danger"></i> Khu vực / Thành phố</label>
+                    <select name="city" class="form-select">
+                        <option value="" th:selected="${city == null || city == ''}">Tất cả địa điểm</option>
+                        <option value="Đà Lạt" th:selected="${city == 'Đà Lạt'}">Đà Lạt (Lâm Đồng)</option>
+                        <option value="Phú Quốc" th:selected="${city == 'Phú Quốc'}">Phú Quốc (Kiên Giang)</option>
+                        <option value="Sa Pa" th:selected="${city == 'Sa Pa'}">Sa Pa (Lào Cai)</option>
+                        <option value="Nha Trang" th:selected="${city == 'Nha Trang'}">Nha Trang (Khánh Hòa)</option>
+                        <option value="Hội An" th:selected="${city == 'Hội An'}">Hội An (Quảng Nam)</option>
+                        <option value="Ninh Bình" th:selected="${city == 'Ninh Bình'}">Ninh Bình</option>
+                        <option value="Hà Nội" th:selected="${city == 'Hà Nội'}">Hà Nội</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label"><i class="bi bi-house-door-fill me-1 text-primary"></i> Loại phòng</label>
+                    <select name="roomTypeId" class="form-select">
+                        <option value="" th:selected="${roomTypeId == null}">Tất cả loại phòng</option>
+                        <option th:each="rt : ${roomTypes}" th:value="${rt.id}" th:text="${rt.name}" th:selected="${roomTypeId == rt.id}">Deluxe Suite</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label"><i class="bi bi-cash-stack me-1 text-success"></i> Phân loại giá</label>
+                    <select name="priceRange" class="form-select">
+                        <option value="" th:selected="${priceRange == null || priceRange == ''}">Tất cả khoảng giá</option>
+                        <option value="under2" th:selected="${priceRange == 'under2'}">Dưới 2 triệu</option>
+                        <option value="2to5" th:selected="${priceRange == '2to5'}">2 - 5 triệu</option>
+                        <option value="over5" th:selected="${priceRange == 'over5'}">Trên 5 triệu</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <button type="submit" class="btn btn-gold-filter w-100 text-nowrap fw-bold">
+                        <i class="bi bi-funnel-fill me-1"></i> ÁP DỤNG
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result List Grid -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-lg-4" th:each="hs : ${homestays}">
+                <div class="card-homestay">
+                    <div class="card-img-wrapper">
+                        <img th:src="${hs.featuredImage}" class="card-img-top" th:alt="${hs.name}">
+                        <div class="badge-rating">
+                            <i class="bi bi-star-fill"></i> <span th:text="${hs.ratingAvg}">5.0</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="small text-muted mb-1"><i class="bi bi-geo-alt me-1"></i> <span th:text="${hs.city}">Thành phố</span></div>
+                        <h5 class="card-title brand-font text-navy fs-6 mb-2" th:text="${hs.name}">Tên Homestay</h5>
+                        <p class="card-text small text-muted mb-3" th:text="${hs.headline}">Headline</p>
+                        
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div class="homestay-price">
+                                <span class="d-block text-muted" style="font-size: 0.75rem;">Giá từ</span>
+                                <span th:if="${#lists.size(hs.rooms) > 0}" th:text="${#numbers.formatDecimal(hs.rooms[0].pricePerNight, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">1.850.000 VNĐ</span>
+                                <span th:unless="${#lists.size(hs.rooms) > 0}">Liên hệ</span>
+                            </div>
+                            <a th:href="@{'/homestays/' + ${hs.slug}}" class="btn btn-gold btn-sm px-3 fw-bold">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav th:if="${totalPages > 1}" class="d-flex justify-content-center mt-4">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link" th:href="@{/homestays(page=${currentPage - 1}, keyword=${keyword}, city=${city}, roomTypeId=${roomTypeId}, priceRange=${priceRange})}">Trước</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${currentPage == i} ? 'active'">
+                    <a class="page-link" th:href="@{/homestays(page=${i}, keyword=${keyword}, city=${city}, roomTypeId=${roomTypeId}, priceRange=${priceRange})}" th:text="${i + 1}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                    <a class="page-link" th:href="@{/homestays(page=${currentPage + 1}, keyword=${keyword}, city=${city}, roomTypeId=${roomTypeId}, priceRange=${priceRange})}">Sau</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</body>
+</html>

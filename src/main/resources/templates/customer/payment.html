@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+<head>
+    <title>Thanh Toán Mô Phỏng - SANG Homestay</title>
+</head>
+<body>
+    <div id="content" class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card border-0 shadow-lg rounded-main overflow-hidden">
+                    <div class="card-header bg-navy text-white text-center py-4 border-bottom border-warning">
+                        <h4 class="brand-font text-gold mb-1"><i class="bi bi-shield-check"></i> CỔNG THANH TOÁN MÔ PHỎNG VNPAY</h4>
+                        <p class="small text-light opacity-75 mb-0">Xác nhận thanh toán đơn đặt phòng SANG Homestay</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <div class="bg-light p-3 rounded-main mb-4 border">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Mã Đơn Hàng:</span>
+                                <span class="fw-bold text-navy" th:text="${booking.bookingCode}">BK-123</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Khách Hàng:</span>
+                                <span class="fw-bold" th:text="${booking.customerName}">Tên Khách</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Thời Gian Lưu Trú:</span>
+                                <span class="fw-bold" th:text="${booking.checkInDate} + ' đến ' + ${booking.checkOutDate}">Check-in/out</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fs-5 font-weight-bold text-navy">
+                                <span>TỔNG TIỀN THANH TOÁN:</span>
+                                <span class="text-gold" th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">3.700.000 VNĐ</span>
+                            </div>
+                        </div>
+
+                        <form th:action="@{/bookings/pay/process}" method="post">
+                            <input type="hidden" name="bookingId" th:value="${booking.id}" />
+
+                            <div class="mb-4">
+                                <label class="form-label font-weight-bold mb-3">Chọn Phương Thức Thanh Toán Giả Lập</label>
+                                
+                                <div class="form-check p-3 border rounded-main mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="methodVnPay" value="VNPAY_SIMULATION" checked>
+                                    <label class="form-check-label fw-bold d-flex align-items-center gap-2" for="methodVnPay">
+                                        <i class="bi bi-qr-code-scan text-primary fs-4"></i> Cổng Giả Lập VNPay QR Code / ATM Card
+                                    </label>
+                                </div>
+
+                                <div class="form-check p-3 border rounded-main mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="methodBank" value="BANK_TRANSFER">
+                                    <label class="form-check-label fw-bold d-flex align-items-center gap-2" for="methodBank">
+                                        <i class="bi bi-bank text-success fs-4"></i> Chuyển Khoản Ngân Hàng Trực Tiếp
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-gold w-100 py-3 fs-6">
+                                <i class="bi bi-lock-fill me-2"></i> HOÀN TẤT THANH TOÁN MÔ PHỎNG
+                            </button>
+                        </form>
+
+                        <!-- Safety Cancellation Notice Slogan -->
+                        <div class="alert alert-warning border-0 rounded-main p-3 mt-4 mb-0 small text-center">
+                            <div class="fw-bold text-navy mb-1"><i class="bi bi-shield-check text-success me-1"></i> Khẩu Hiệu Hỗ Trợ Khách Hàng & Hủy Phòng An Toàn:</div>
+                            <div class="text-dark">
+                                <i>"Để đảm bảo an toàn tuyệt đối và quyền lợi hoàn tiền / đổi lịch tốt nhất cho Quý khách, khi có nhu cầu điều chỉnh hoặc hủy phòng sau khi thanh toán, cách an toàn nhất là liên hệ trực tiếp <b>Chuyên Viên Tư Vấn Hỗ Trợ 24/7</b> qua <b>Hotline / Zalo: 0912.345.678</b>!"</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

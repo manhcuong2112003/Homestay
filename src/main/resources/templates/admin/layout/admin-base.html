@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="adminLayout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">Admin Control Panel - SANG Homestay</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    
+    <!-- Chart.js for Admin Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .sidebar-admin {
+            width: 275px;
+            min-width: 275px;
+            min-height: 100vh;
+            background: var(--color-navy);
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .sidebar-admin .nav-link {
+            color: rgba(255,255,255,0.85);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 6px;
+            font-size: 0.93rem;
+            font-weight: 500;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        .sidebar-admin .nav-link i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+        .sidebar-admin .nav-link:hover, .sidebar-admin .nav-link.active {
+            background: rgba(212, 175, 55, 0.18);
+            color: var(--color-gold);
+            font-weight: 600;
+            transform: translateX(3px);
+        }
+        th {
+            position: relative;
+        }
+        .excel-resizer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            cursor: col-resize;
+            user-select: none;
+            height: 100%;
+            z-index: 10;
+        }
+        .excel-resizer:hover, .excel-resizer.resizing {
+            background-color: #d4af37;
+            width: 8px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="d-flex">
+        <!-- Sidebar Admin -->
+        <aside class="sidebar-admin p-3 d-flex flex-column">
+            <div class="brand-font fs-4 text-gold mb-4 text-center py-2 border-bottom border-secondary">
+                <i class="bi bi-shield-lock-fill me-1"></i> SANG ADMIN
+            </div>
+            
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a th:href="@{/admin}" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Dashboard Thống Kê</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/staffs}" class="nav-link"><i class="bi bi-person-badge me-2"></i> Quản Lý Nhân Viên</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/homestays}" class="nav-link"><i class="bi bi-building me-2"></i> Quản Lý Homestay</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/rooms}" class="nav-link"><i class="bi bi-door-open me-2"></i> Quản Lý Phòng</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/bookings}" class="nav-link"><i class="bi bi-journal-check me-2"></i> Quản Lý Bookings</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/users}" class="nav-link"><i class="bi bi-people me-2"></i> Quản Lý Khách Hàng</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/reviews}" class="nav-link"><i class="bi bi-star me-2"></i> Quản Lý Đánh Giá</a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/admin/promotions}" class="nav-link"><i class="bi bi-ticket-perforated me-2"></i> Quản Lý Khuyến Mãi</a>
+                </li>
+            </ul>
+
+            <!-- Admin/Staff Account Info & Settings Widget at bottom of Sidebar -->
+            <div th:if="${currentUser != null}" class="pt-3 border-top border-secondary mt-auto">
+                <div class="d-flex align-items-center mb-3 bg-dark bg-opacity-50 p-2 rounded-main border border-secondary">
+                    <img th:src="${currentUser.avatar != null ? currentUser.avatar : '/images/avatars/default-avatar.png'}" 
+                         class="rounded-circle me-2 border border-warning" style="width: 42px; height: 42px; object-fit: cover;" alt="Avatar">
+                    <div class="overflow-hidden text-truncate me-auto">
+                        <div class="fw-bold text-white small text-truncate" th:text="${currentUser.fullName}">Tên Quản Trị</div>
+                        <div class="small opacity-75 text-gold" style="font-size: 0.75rem;">
+                            <span th:each="r : ${currentUser.roles}" th:text="${r.name == 'ROLE_ADMIN' ? 'Quản Trị Viên (Admin)' : 'Nhân Viên (Staff)'}">Admin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-warning btn-sm flex-fill text-nowrap fw-bold" data-bs-toggle="modal" data-bs-target="#selfProfileSettingsModal">
+                        <i class="bi bi-gear-fill me-1"></i> Cài Đặt
+                    </button>
+                    <form th:action="@{/logout}" method="post" class="flex-fill">
+                        <button type="submit" class="btn btn-outline-danger btn-sm w-100 text-nowrap fw-bold">
+                            <i class="bi bi-box-arrow-right me-1"></i> Đăng Xuất
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow-1 p-4 overflow-auto">
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i> <span th:text="${successMessage}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i> <span th:text="${errorMessage}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div th:replace="${content}"></div>
+        </main>
+    </div>
+
+    <!-- Self Profile Settings Modal (Admin / Staff Personal Settings) -->
+    <div th:if="${currentUser != null}" class="modal fade" id="selfProfileSettingsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content text-dark">
+                <form th:action="@{/admin/profile/update-self}" method="post" enctype="multipart/form-data">
+                    <div class="modal-header bg-navy text-white">
+                        <h5 class="modal-title brand-font"><i class="bi bi-gear-fill text-warning me-2"></i> Cài Đặt Tài Khoản Bản Thân</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="text-center mb-4">
+                            <img th:src="${currentUser.avatar != null ? currentUser.avatar : '/images/avatars/default-avatar.png'}"
+                                 class="rounded-circle border border-warning shadow-sm mb-2" style="width: 80px; height: 80px; object-fit: cover;" alt="Avatar">
+                            <div class="small text-muted">Thay đổi ảnh đại diện</div>
+                            <input type="file" name="avatarFile" class="form-control form-control-sm mt-2" accept="image/*">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-navy">Họ và Tên:</label>
+                            <input type="text" name="fullName" th:value="${currentUser.fullName}" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-navy">Tên đăng nhập (Username):</label>
+                            <input type="text" name="username" th:value="${currentUser.username}" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-navy">Số điện thoại:</label>
+                            <input type="text" name="phone" th:value="${currentUser.phone}" class="form-control">
+                        </div>
+
+                        <hr>
+                        <div class="fw-bold text-navy mb-2"><i class="bi bi-shield-lock me-1"></i> Đổi mật khẩu cá nhân (Để trống nếu không đổi):</div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Mật khẩu hiện tại:</label>
+                            <input type="password" name="currentPassword" class="form-control" placeholder="Nhập mật khẩu hiện tại...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Mật khẩu mới:</label>
+                            <input type="password" name="newPassword" class="form-control" placeholder="Nhập mật khẩu mới...">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-gold fw-bold"><i class="bi bi-save me-1"></i> LƯU THAY ĐỔI</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Table Column Visibility Modal (Show/Hide columns) -->
+    <div class="modal fade" id="tableSettingsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-dark rounded-main border-0 shadow-lg">
+                <div class="modal-header bg-navy text-white py-3">
+                    <h5 class="modal-title brand-font fs-5 d-flex align-items-center">
+                        <i class="bi bi-table text-warning me-2 fs-4"></i> Tùy Chỉnh Ẩn / Hiện Cột
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="small text-muted mb-3">Tích chọn các cột bạn muốn hiển thị trên bảng dữ liệu hiện tại:</p>
+                    <div id="tableColumnsContainer" class="d-flex flex-column gap-2">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+                <div class="modal-footer bg-light py-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 me-auto" onclick="resetTableSettings()" title="Khôi phục hiển thị tất cả các cột">
+                        <i class="bi bi-arrow-counterclockwise fs-5"></i>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-gold btn-sm fw-bold rounded-pill px-4" onclick="saveTableSettings()">
+                        <i class="bi bi-check-lg me-1"></i> LƯU ThAY ĐỔI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Table Settings & Excel-Style Column Resizing Logic -->
+    <script>
+        const TABLE_SETTING_KEY_PREFIX = 'sang_admin_table_config_v3_';
+
+        function getStorageKey() {
+            return TABLE_SETTING_KEY_PREFIX + window.location.pathname;
+        }
+
+        function openTableSettingsModal() {
+            const table = document.querySelector('main table');
+            if (!table) {
+                alert('Không tìm thấy bảng dữ liệu trên trang này!');
+                return;
+            }
+
+            const headers = table.querySelectorAll('thead th');
+            const container = document.getElementById('tableColumnsContainer');
+            container.innerHTML = '';
+
+            const savedConfig = JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
+
+            headers.forEach((th, index) => {
+                const colName = th.innerText.trim() || `Cột ${index + 1}`;
+                const isVisible = savedConfig[index] ? savedConfig[index].visible !== false : true;
+
+                const item = document.createElement('div');
+                item.className = 'd-flex align-items-center p-2 rounded border bg-light';
+                item.innerHTML = `
+                    <input class="form-check-input col-toggle me-3" type="checkbox" id="col_check_${index}" data-col-index="${index}" ${isVisible ? 'checked' : ''} style="width: 20px; height: 20px; cursor: pointer;">
+                    <label class="form-check-label fw-bold text-navy mb-0 flex-grow-1" for="col_check_${index}" style="cursor: pointer;">
+                        ${colName}
+                    </label>
+                `;
+                container.appendChild(item);
+            });
+
+            const modal = new bootstrap.Modal(document.getElementById('tableSettingsModal'));
+            modal.show();
+        }
+
+        function saveTableSettings() {
+            const table = document.querySelector('main table');
+            if (!table) return;
+
+            const savedConfig = JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
+            const checkboxes = document.querySelectorAll('.col-toggle');
+
+            checkboxes.forEach(cb => {
+                const index = cb.getAttribute('data-col-index');
+                if (!savedConfig[index]) savedConfig[index] = {};
+                savedConfig[index].visible = cb.checked;
+            });
+
+            localStorage.setItem(getStorageKey(), JSON.stringify(savedConfig));
+            applyTableSettings();
+            
+            const modalEl = document.getElementById('tableSettingsModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+        }
+
+        function resetTableSettings() {
+            localStorage.removeItem(getStorageKey());
+            applyTableSettings(true);
+            const modalEl = document.getElementById('tableSettingsModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+        }
+
+        function applyTableSettings(reset = false) {
+            const table = document.querySelector('main table');
+            if (!table) return;
+
+            const savedConfig = reset ? {} : JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
+
+            const rows = table.querySelectorAll('tr');
+            rows.forEach(row => {
+                const cells = row.children;
+                Array.from(cells).forEach((cell, index) => {
+                    const conf = savedConfig[index];
+                    if (conf) {
+                        if (conf.visible === false) {
+                            cell.style.display = 'none';
+                        } else {
+                            cell.style.display = '';
+                        }
+                        if (cell.tagName === 'TH' || row.parentElement.tagName === 'THEAD') {
+                            if (conf.width) {
+                                cell.style.width = conf.width + 'px';
+                                cell.style.minWidth = conf.width + 'px';
+                            }
+                        }
+                    } else if (reset) {
+                        cell.style.display = '';
+                        cell.style.width = '';
+                        cell.style.minWidth = '';
+                    }
+                });
+            });
+
+            initExcelColumnResizing();
+        }
+
+        /* Excel-Style Drag-To-Resize Column Width Handler */
+        function initExcelColumnResizing() {
+            const table = document.querySelector('main table');
+            if (!table) return;
+
+            const headers = table.querySelectorAll('thead th');
+            headers.forEach((th, index) => {
+                if (th.querySelector('.excel-resizer')) return; // Already initialized
+
+                const resizer = document.createElement('div');
+                resizer.className = 'excel-resizer';
+                th.appendChild(resizer);
+
+                let startX, startWidth;
+
+                resizer.addEventListener('mousedown', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    startX = e.pageX;
+                    startWidth = th.offsetWidth;
+                    resizer.classList.add('resizing');
+
+                    function onMouseMove(e) {
+                        const newWidth = Math.max(50, startWidth + (e.pageX - startX));
+                        th.style.width = newWidth + 'px';
+                        th.style.minWidth = newWidth + 'px';
+                    }
+
+                    function onMouseUp(e) {
+                        document.removeEventListener('mousemove', onMouseMove);
+                        document.removeEventListener('mouseup', onMouseUp);
+                        resizer.classList.remove('resizing');
+
+                        const newWidth = th.offsetWidth;
+                        const savedConfig = JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
+                        if (!savedConfig[index]) savedConfig[index] = {};
+                        savedConfig[index].width = newWidth;
+                        localStorage.setItem(getStorageKey(), JSON.stringify(savedConfig));
+                    }
+
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            applyTableSettings();
+        });
+    </script>
+</body>
+</html>

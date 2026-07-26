@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="aiWidget">
+        <!-- Floating Vertical Action Dock -->
+        <div class="floating-dock">
+            <!-- Scroll To Top Button -->
+            <button id="scrollTopBtn" class="floating-dock-btn scroll-top-btn" title="Cuộn lên đầu trang">
+                <i class="bi bi-chevron-double-up"></i>
+            </button>
+
+            <!-- Facebook Contact Button -->
+            <a href="https://www.facebook.com/sang.bui.884334" target="_blank" rel="noopener noreferrer" class="floating-dock-btn fb-btn" title="Facebook Nguyễn Sang">
+                <i class="bi bi-facebook"></i>
+            </a>
+
+            <!-- Admin Email Contact Button -->
+            <a href="mailto:buisang.14032003@gmail.com" class="floating-dock-btn mail-btn" title="Gửi Mail Admin (buisang.14032003@gmail.com)">
+                <i class="bi bi-envelope-fill"></i>
+            </a>
+
+            <!-- Floating AI Assistant Button -->
+            <button id="aiWidgetToggle" class="floating-dock-btn ai-btn" title="Tư Vấn AI SANG Homestay">
+                <i class="bi bi-robot"></i>
+            </button>
+        </div>
+
+        <!-- Floating AI Chat Window -->
+        <div id="aiChatWindow" class="ai-chat-window d-none">
+            <div class="ai-chat-header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-gem text-warning fs-5"></i>
+                    <div>
+                        <div class="fw-bold mb-0 text-gold" style="font-size: 0.95rem;">SANG AI Assistant</div>
+                        <div class="small opacity-75" style="font-size: 0.75rem;">Tư vấn lưu trú & lịch trình 24/7</div>
+                    </div>
+                </div>
+                <button type="button" id="aiChatCloseBtn" class="btn-close btn-close-white"></button>
+            </div>
+
+            <div id="aiChatBody" class="ai-chat-body">
+                <!-- Welcome AI Message -->
+                <div class="chat-bubble chat-bubble-ai">
+                    👋 Xin chào! Tôi là **SANG AI Assistant**. Tôi có thể giúp bạn:
+                    <ul class="mb-0 ps-3 mt-1 small">
+                        <li>Gợi ý Homestay theo ngân sách & địa điểm</li>
+                        <li>Tư vấn lịch trình du lịch Đà Lạt, Sa Pa, Phú Quốc</li>
+                        <li>Tự động đổi mật khẩu và gửi về email</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="px-2 pt-2 bg-light border-top">
+                <div class="d-flex gap-1 overflow-auto pb-1" style="white-space: nowrap;">
+                    <button class="btn btn-outline-dark btn-sm text-nowrap rounded-pill py-0 px-2 quick-prompt" style="font-size: 0.75rem;" data-prompt="Gợi ý homestay Đà Lạt cho 2 người dưới 2 triệu">
+                        🌲 Đà Lạt < 2tr
+                    </button>
+                    <button class="btn btn-outline-dark btn-sm text-nowrap rounded-pill py-0 px-2 quick-prompt" style="font-size: 0.75rem;" data-prompt="Villa Phú Quốc gần biển có hồ bơi riêng">
+                        🏖️ Villa Phú Quốc
+                    </button>
+                    <button class="btn btn-outline-dark btn-sm text-nowrap rounded-pill py-0 px-2 quick-prompt" style="font-size: 0.75rem;" data-prompt="Lịch trình du lịch Sa Pa 3 ngày 2 đêm">
+                        ☁️ Lịch trình Sa Pa
+                    </button>
+                </div>
+            </div>
+
+            <div class="ai-chat-footer">
+                <input type="text" id="aiChatInput" class="form-control form-control-sm rounded-pill" placeholder="Hỏi AI Assistant..." />
+                <button type="button" id="aiChatSendBtn" class="btn btn-gold btn-sm rounded-circle px-2">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

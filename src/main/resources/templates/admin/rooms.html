@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{admin/layout/admin-base :: adminLayout(~{::title}, ~{::#content})}">
+
+<head>
+    <title>Quản Lý Phòng - SANG Admin</title>
+</head>
+
+<body>
+    <div id="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="brand-font text-navy mb-0"><i class="bi bi-door-open-fill me-2 text-warning"></i> Danh Sách
+                    Phòng Cho Thuê</h3>
+            </div>
+            <div>
+                <a th:href="@{/admin/export/rooms}" class="btn btn-outline-success fw-bold me-2"><i
+                        class="bi bi-file-earmark-excel me-1"></i> Xuất Excel</a>
+                <a th:href="@{/admin/rooms/new}" class="btn btn-gold text-nowrap fw-bold"><i
+                        class="bi bi-plus-lg me-1"></i> Thêm Phòng Mới</a>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card border-0 shadow-sm rounded-main p-3 mb-4">
+            <form th:action="@{/admin/rooms}" method="get" class="row g-3 align-items-end">
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-bold text-navy small mb-1"><i
+                            class="bi bi-search me-1 text-warning"></i> Từ khóa tìm kiếm</label>
+                    <input type="text" name="keyword" th:value="${keyword}" class="form-control"
+                        placeholder="Tên phòng, Mã phòng, Homestay...">
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-bold text-navy small mb-1"><i
+                            class="bi bi-geo-alt-fill me-1 text-warning"></i> Khu vực / Thành phố</label>
+                    <select name="city" class="form-select">
+                        <option value="" th:selected="${city == null || city == ''}">Tất cả địa điểm</option>
+                        <option value="Đà Lạt" th:selected="${city == 'Đà Lạt'}">Đà Lạt</option>
+                        <option value="Phú Quốc" th:selected="${city == 'Phú Quốc'}">Phú Quốc</option>
+                        <option value="Nha Trang" th:selected="${city == 'Nha Trang'}">Nha Trang</option>
+                        <option value="Hội An" th:selected="${city == 'Hội An'}">Hội An</option>
+                        <option value="Ninh Bình" th:selected="${city == 'Ninh Bình'}">Ninh Bình</option>
+                        <option value="Sa Pa" th:selected="${city == 'Sa Pa'}">Sa Pa</option>
+                        <option value="Hà Nội" th:selected="${city == 'Hà Nội'}">Hà Nội</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label fw-bold text-navy small mb-1"><i
+                            class="bi bi-grid-fill me-1 text-warning"></i> Loại phòng</label>
+                    <select name="roomTypeId" class="form-select">
+                        <option value="" th:selected="${roomTypeId == null}">Tất cả loại phòng</option>
+                        <option th:each="rt : ${roomTypes}" th:value="${rt.id}" th:text="${rt.name}"
+                            th:selected="${roomTypeId == rt.id}">Deluxe Suite</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <label class="form-label fw-bold text-navy small mb-1"><i
+                            class="bi bi-cash-stack me-1 text-success"></i> Phân loại giá</label>
+                    <select name="priceRange" class="form-select">
+                        <option value="" th:selected="${priceRange == null || priceRange == ''}">Tất cả khoảng giá
+                        </option>
+                        <option value="under2" th:selected="${priceRange == 'under2'}">Dưới 2 triệu</option>
+                        <option value="2to5" th:selected="${priceRange == '2to5'}">2 - 5 triệu</option>
+                        <option value="over5" th:selected="${priceRange == 'over5'}">Trên 5 triệu</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-4 d-flex gap-1 align-items-end">
+                    <button type="submit" class="btn btn-gold w-100 text-nowrap fw-bold me-1">
+                        <i class="bi bi-funnel-fill me-1"></i> ÁP DỤNG
+                    </button>
+                    <button type="button" class="btn btn-outline-navy btn-sm rounded-pill px-3" onclick="openTableSettingsModal()" title="Cấu hình ẩn/hiện cột">
+                        <i class="bi bi-table fs-5 text-warning"></i>
+                    </button>
+                    <a th:href="@{/admin/rooms}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Xóa bộ lọc">
+                        <i class="bi bi-arrow-counterclockwise fs-5"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Rooms Table with Automatic Occupancy Status -->
+        <div class="card border-0 shadow-sm rounded-main overflow-hidden">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-navy text-white">
+                    <tr>
+                        <th class="py-3 px-3">Mã Phòng</th>
+                        <th class="py-3">Tên Phòng</th>
+                        <th class="py-3">Thuộc Homestay</th>
+                        <th class="py-3">Loại Phòng</th>
+                        <th class="py-3">Giá / Đêm</th>
+                        <th class="py-3">Sức Chứa</th>
+                        <th class="py-3 text-center">Trạng Thái Thực Tế</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${rooms}">
+                        <td class="px-3 fw-bold text-navy" th:text="${r.roomNumber}">P101</td>
+                        <td class="fw-bold text-dark" th:text="${r.name}">Deluxe Suite</td>
+                        <td th:text="${r.homestay.name}">Homestay</td>
+                        <td><span class="badge bg-light text-dark border" th:text="${r.roomType.name}">Deluxe</span>
+                        </td>
+                        <td class="fw-bold text-success"
+                            th:text="${#numbers.formatDecimal(r.pricePerNight, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                            1.850.000 VNĐ</td>
+                        <td th:text="${r.capacity} + ' người'">2 người</td>
+                        <td class="text-center">
+                            <span th:if="${r.currentlyOccupied}"
+                                class="badge bg-danger px-3 py-2 rounded-pill fw-bold shadow-sm"
+                                style="font-weight: 800;">
+                                🔴 ĐÃ ĐẶT
+                            </span>
+                            <span th:unless="${r.currentlyOccupied}"
+                                class="badge bg-success px-3 py-2 rounded-pill fw-bold shadow-sm"
+                                style="font-weight: 800;">
+                                🟢 ĐANG TRỐNG
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

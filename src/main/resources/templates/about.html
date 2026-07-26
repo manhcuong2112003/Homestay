@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+<head>
+    <title>Về SANG Homestay - Thương Hiệu Homestay & Luxury Retreats Hàng Đầu</title>
+</head>
+<body>
+    <div id="content" class="pb-5">
+        <!-- Hero Section About SANG -->
+        <section class="position-relative py-5 bg-navy text-white text-center mb-5 overflow-hidden">
+            <div class="position-absolute top-0 start-0 w-100 h-100 opacity-20" style="background: url('/images/hero/hero-banner-1.jpg') center/cover no-repeat;"></div>
+            <div class="container position-relative py-4" style="z-index: 2;">
+                <span class="sang-badge mb-3">
+                    <i class="bi bi-stars"></i> CÂU CHUYỆN THƯƠNG HIỆU SANG
+                </span>
+                <h1 class="display-3 font-weight-bold text-white mb-3 brand-font">
+                    Hành Trình Kiến Tạo <span class="text-gold-gradient">SANG Homestay</span>
+                </h1>
+                <p class="lead text-light opacity-90 mx-auto" style="max-width: 850px; font-size: 1.18rem; line-height: 1.8;">
+                    Nơi nghệ thuật kiến trúc Modern Luxury hòa quyện cùng công nghệ Trí Tuệ Nhân Tạo AI 24/7, mang đến trải nghiệm nghỉ dưỡng giàu cảm xúc, riêng tư và hoàn hảo trong từng khoảng khắc.
+                </p>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Brand Story & Mission -->
+            <section class="row g-5 align-items-center mb-5 pb-4">
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img th:src="@{/images/about/about-story.jpg}" class="img-fluid rounded-main shadow-lg border border-2 border-warning" alt="Khởi nguồn SANG Homestay">
+                        <div class="position-absolute bottom-0 end-0 bg-navy text-gold p-3 m-3 rounded-main shadow-lg text-center" style="backdrop-filter: blur(10px); border: 1px solid var(--color-gold);">
+                            <div class="fs-4 font-weight-bold">EST. 2023</div>
+                            <div class="small text-white opacity-90">Tiên phong Homestay AI</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="badge bg-gold-light text-navy fw-bold px-3 py-2 rounded-pill mb-2">KHỞI NGUỒN KHÁT VỌNG</span>
+                    <h2 class="brand-font display-6 text-navy mb-4">Định Nghĩa Lại Khái Niệm Nghỉ Dưỡng Homestay</h2>
+                    <p class="text-muted lead mb-4" style="font-size: 1.05rem; line-height: 1.8;">
+                        Ra đời từ niềm đam mê kiến trúc biệt thự cao cấp và mong muốn nâng tầm du lịch bản địa Việt Nam, **SANG Homestay & Retreats** ra đời nhằm xóa bỏ ranh giới giữa sự ấm cúng của một ngôi nhà và sự tiện nghi quý tộc của một resort 5 sao.
+                    </p>
+                    <p class="text-muted mb-4" style="line-height: 1.8;">
+                        Mỗi homestay trong bộ sưu tập SANG đều được tuyển chọn khắt khe về **vị trí đắc địa**, sở hữu view panorama ôm trọn thiên nhiên hùng vĩ — từ đồi thông thơ mộng Đà Lạt, đại dương ngọc bích Phú Quốc cho đến ruộng bậc thang bồng bềnh mây Sa Pa.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="border-start border-warning border-4 ps-3 py-1">
+                                <div class="fs-4 font-weight-bold text-navy">100%</div>
+                                <div class="small text-muted">Villa View Thiên Nhiên Độc Bản</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border-start border-primary border-4 ps-3 py-1">
+                                <div class="fs-4 font-weight-bold text-navy">5 Sao</div>
+                                <div class="small text-muted">Chất Lượng Phục Vụ Quý Tộc</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 Brand Values S.A.N.G -->
+            <section class="my-5 py-4">
+                <div class="text-center max-w-3xl mx-auto mb-5">
+                    <span class="badge bg-navy text-gold px-3 py-2 rounded-pill mb-2">GIÁ TRỊ CỐT LÕI</span>
+                    <h2 class="brand-font display-5 text-navy">Triết Lý 4 Trụ Cột "S - A - N - G"</h2>
+                    <p class="text-muted">4 yếu tố làm nên tên tuổi và kim chỉ nam trong từng chi tiết dịch vụ của chúng tôi.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm rounded-main p-4 text-center hover-lift border-top border-warning border-4">
+                            <div class="sang-acronym-letter mb-2">S</div>
+                            <h4 class="brand-font text-navy mb-2">Serenity</h4>
+                            <div class="small text-gold font-weight-bold mb-3">TĨNH LẶNG & BÌNH YÊN</div>
+                            <p class="text-muted small mb-0">Không gian biệt lập tối đa giữa thiên nhiên xanh mát, nơi tâm hồn bạn được chữa lành và tái tạo nguồn năng lượng sống.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm rounded-main p-4 text-center hover-lift border-top border-primary border-4">
+                            <div class="sang-acronym-letter mb-2">A</div>
+                            <h4 class="brand-font text-navy mb-2">Authentic</h4>
+                            <div class="small text-gold font-weight-bold mb-3">CHÂN THỰC BẢN ĐỊA</div>
+                            <p class="text-muted small mb-0">Tôn vinh và gắn kết sâu sắc văn hóa bản địa, đưa thực khách thưởng thức hương vị ẩm thực và phong tục vùng miền chân thực.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm rounded-main p-4 text-center hover-lift border-top border-success border-4">
+                            <div class="sang-acronym-letter mb-2">N</div>
+                            <h4 class="brand-font text-navy mb-2">Noble</h4>
+                            <div class="small text-gold font-weight-bold mb-3">ĐẲNG CẤP QUÝ PHÁI</div>
+                            <p class="text-muted small mb-0">Trang thiết bị nội thất cao cấp nhập khẩu, phục vụ chu đáo tận tâm chuẩn quý tộc cùng quy trình đặt phòng tự động hiện đại.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm rounded-main p-4 text-center hover-lift border-top border-danger border-4">
+                            <div class="sang-acronym-letter mb-2">G</div>
+                            <h4 class="brand-font text-navy mb-2">Grace</h4>
+                            <div class="small text-gold font-weight-bold mb-3">KỶ NIỆM THANH LỊCH</div>
+                            <p class="text-muted small mb-0">Lưu giữ những phút giây lãng mạn, thanh lịch và ngọt ngào nhất bên gia đình và những người thân yêu suốt cuộc đời.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Technology Integration Section -->
+            <section class="bg-navy text-white rounded-main p-5 my-5 shadow-lg position-relative overflow-hidden">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <span class="badge bg-gold text-navy px-3 py-2 rounded-pill mb-3 fw-bold">TIÊN PHONG CÔNG NGHỆ 4.0</span>
+                        <h2 class="brand-font display-6 text-gold-gradient mb-4">SANG AI Assistant - Trợ Lý Du Lịch Thông Minh 24/7</h2>
+                        <p class="lead text-light opacity-90 mb-4" style="font-size: 1.08rem; line-height: 1.8;">
+                            SANG Homestay là nền tảng đặt phòng tiên phong tích hợp trí tuệ nhân tạo **Gemini AI Engine**. AI của chúng tôi không chỉ trả lời thắc mắc đơn thuần mà còn là **chuyên gia du lịch thực thụ**:
+                        </p>
+                        
+                        <div class="d-flex flex-column gap-3 mb-4">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-gold text-navy rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                    <i class="bi bi-robot"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-gold">Tư vấn chọn căn hộ theo ngân sách thực tế</div>
+                                    <div class="small opacity-80">Phân tích chính xác giá tiền, sức chứa và tiêu chí cá nhân để đề xuất phòng phù hợp nhất.</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-gold text-navy rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                    <i class="bi bi-map"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-gold">Lập lịch trình du lịch 3 Ngày 2 Đêm tự động</div>
+                                    <div class="small opacity-80">Gợi ý địa điểm ăn uống, cafe săn mây và lịch trình tham quan chi tiết chỉ trong 3 giây.</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="bg-gold text-navy rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                    <i class="bi bi-shield-lock"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-gold">Tự động tạo mật khẩu 8 ký tự gửi về email</div>
+                                    <div class="small opacity-80">Hỗ trợ người dùng thay đổi mật khẩu tài khoản trực tiếp qua đoạn hội thoại AI cực kỳ bảo mật.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="document.getElementById('aiWidgetToggle').click();" class="btn btn-gold btn-lg px-4 fs-6 shadow-lg fw-bold">
+                            <i class="bi bi-chat-left-dots-fill me-2"></i> TRẢI NGHIỆM AI ASSISTANT NGAY
+                        </button>
+                    </div>
+
+                    <div class="col-lg-6 text-center">
+                        <img th:src="@{/images/about/about-ai.jpg}" class="img-fluid rounded-main shadow-lg border border-warning border-3" style="max-height: 420px; object-fit: cover;" alt="SANG AI Integration">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Destination Portfolio Grid -->
+            <section class="my-5 py-4">
+                <div class="text-center max-w-3xl mx-auto mb-5">
+                    <span class="badge bg-gold text-navy px-3 py-2 rounded-pill mb-2">ĐIỂM ĐẾN HÀNG ĐẦU</span>
+                    <h2 class="brand-font display-5 text-navy">Bộ Sưu Tập Homestay Mở Rộng</h2>
+                    <p class="text-muted">Có mặt tại những thủ phủ du lịch tuyệt đẹp nhất Việt Nam.</p>
+                </div>
+
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="position-relative rounded-main overflow-hidden shadow-sm group-hover" style="height: 250px;">
+                            <img th:src="@{/images/homestays/homestay-dalat-1.jpg}" class="w-100 h-100 object-fit-cover" alt="Đà Lạt">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white text-start">
+                                <h4 class="brand-font text-gold mb-0">Đà Lạt (Lâm Đồng)</h4>
+                                <div class="small opacity-90">🌲 Biệt thự đồi thông sương mờ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="position-relative rounded-main overflow-hidden shadow-sm group-hover" style="height: 250px;">
+                            <img th:src="@{/images/homestays/homestay-phuquoc-1.jpg}" class="w-100 h-100 object-fit-cover" alt="Phú Quốc">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white text-start">
+                                <h4 class="brand-font text-gold mb-0">Phú Quốc (Kiên Giang)</h4>
+                                <div class="small opacity-90">🏖️ Resort mặt biển ngắm hoàng hôn</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="position-relative rounded-main overflow-hidden shadow-sm group-hover" style="height: 250px;">
+                            <img th:src="@{/images/homestays/homestay-sapa-1.jpg}" class="w-100 h-100 object-fit-cover" alt="Sa Pa">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white text-start">
+                                <h4 class="brand-font text-gold mb-0">Sa Pa (Lào Cai)</h4>
+                                <div class="small opacity-90">☁️ Bungalow mây bồng thung lũng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="position-relative rounded-main overflow-hidden shadow-sm group-hover" style="height: 250px;">
+                            <img th:src="@{/images/homestays/homestay-nhatrang-1.jpg}" class="w-100 h-100 object-fit-cover" alt="Nha Trang">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white text-start">
+                                <h4 class="brand-font text-gold mb-0">Nha Trang (Khánh Hòa)</h4>
+                                <div class="small opacity-90">🌊 Villa biển Trần Phú hồ bơi vô cực</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="position-relative rounded-main overflow-hidden shadow-sm group-hover" style="height: 250px;">
+                            <img th:src="@{/images/homestays/homestay-hoian-1.jpg}" class="w-100 h-100 object-fit-cover" alt="Hội An">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white text-start">
+                                <h4 class="brand-font text-gold mb-0">Hội An (Quảng Nam)</h4>
+                                <div class="small opacity-90">🏮 Homestay phố cổ đèn lồng cổ kính</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="position-relative rounded-main overflow-hidden shadow-sm group-hover" style="height: 250px;">
+                            <img th:src="@{/images/homestays/homestay-ninhbinh-1.jpg}" class="w-100 h-100 object-fit-cover" alt="Ninh Bình">
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white text-start">
+                                <h4 class="brand-font text-gold mb-0">Ninh Bình</h4>
+                                <div class="small opacity-90">🌾 Bungalow núi đá vôi Tràng An</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Metrics Stats -->
+            <section class="bg-light rounded-main p-4 p-md-5 my-5 text-center border">
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 font-weight-bold text-navy">50+</div>
+                        <div class="small text-muted font-weight-bold mt-1">Homestay & Villa Độc Bản</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 font-weight-bold text-gold">98%</div>
+                        <div class="small text-muted font-weight-bold mt-1">Khách Hàng Hài Lòng</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 font-weight-bold text-navy">24/7</div>
+                        <div class="small text-muted font-weight-bold mt-1">Hỗ Trợ Trực Tuyến AI</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 font-weight-bold text-gold">7+</div>
+                        <div class="small text-muted font-weight-bold mt-1">Thành Phố Du Lịch Hàng Đầu</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Call To Action Banner -->
+            <section class="text-center py-5">
+                <h2 class="brand-font display-6 text-navy mb-3">Sẵn Sàng Cho Chuyến Nghỉ Dưỡng Đẳng Cấp?</h2>
+                <p class="text-muted lead mx-auto mb-4" style="max-width: 650px;">
+                    Hãy lựa chọn căn Homestay yêu thích và trải nghiệm dịch vụ nghỉ dưỡng cao cấp cùng sự hỗ trợ thông minh từ SANG AI ngay hôm nay.
+                </p>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                    <a th:href="@{/homestays}" class="btn btn-gold btn-lg px-4 fs-6 fw-bold">
+                        <i class="bi bi-building me-1"></i> KHÁM PHÁ HOMESTAY NGAY
+                    </a>
+                    <a th:href="@{/register}" class="btn btn-outline-navy btn-lg px-4 fs-6 fw-bold">
+                        <i class="bi bi-person-plus me-1"></i> ĐĂNG KÝ TÀI KHOẢN MỚI
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

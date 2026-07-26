@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+<head>
+    <title>Ưu Đãi Khuyến Mãi - SANG Homestay</title>
+</head>
+<body>
+    <div id="content" class="container py-5">
+        <div class="text-center mb-5">
+            <span class="badge bg-gold text-navy px-3 py-2 rounded-pill mb-2">ƯU ĐÃI ĐẶC BIỆT</span>
+            <h1 class="brand-font text-navy display-4">Chương Trình Khuyến Mãi SANG VIP</h1>
+            <p class="lead text-muted">Tận hưởng không gian nghỉ dưỡng biệt lập với chi phí tối ưu nhất.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-main overflow-hidden">
+                    <img th:src="@{/images/hero/hero-banner-2.jpg}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Promo 1">
+                    <div class="card-body p-4">
+                        <span class="badge bg-danger mb-2">GIẢM 20%</span>
+                        <h4 class="brand-font text-navy mb-2">Ưu Đãi Mùa Thu Villa Đà Lạt & Sa Pa</h4>
+                        <p class="text-muted small">Áp dụng cho đơn đặt từ 2 đêm trở lên tại toàn bộ hệ thống SANG Villa & Bungalow.</p>
+                        <a th:href="@{/homestays}" class="btn btn-navy btn-sm">Đặt ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-main overflow-hidden">
+                    <img th:src="@{/images/hero/hero-banner-1.jpg}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Promo 2">
+                    <div class="card-body p-4">
+                        <span class="badge bg-warning text-dark mb-2">TẶNG VOUCHER AI</span>
+                        <h4 class="brand-font text-navy mb-2">Tặng 500k Cho Khách Hàng Đặt Qua AI Assistant</h4>
+                        <p class="text-muted small">Tư vấn và chốt đơn cùng SANG AI để nhận ngay ưu đãi dịch vụ BBQ miễn phí.</p>
+                        <a th:href="@{/homestays}" class="btn btn-gold btn-sm">Khám phá</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

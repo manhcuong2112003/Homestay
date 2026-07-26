@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/layout/admin-base :: adminLayout(~{::title}, ~{::#content})}">
+<head>
+    <title>Thêm / Sửa Khuyến Mãi - SANG Admin</title>
+</head>
+<body>
+    <div id="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="brand-font text-navy mb-0"><i class="bi bi-ticket-perforated-fill me-2 text-warning"></i> THÔNG TIN CHƯƠNG TRÌNH KHUYẾN MÃI</h3>
+            <a th:href="@{/admin/promotions}" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="bi bi-arrow-left me-1"></i> Quay lại</a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-main p-4 mx-auto" style="max-width: 800px;">
+            <form th:action="@{/admin/promotions/save}" th:object="${promotion}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-bold text-navy">Tên Chương Trình Khuyến Mãi:</label>
+                        <input type="text" th:field="*{title}" class="form-control" placeholder="Ví dụ: ƯU ĐÃI CHÀO HÈ 2026 - GIẢM 20% DÀNH CHO VILLA ĐÀ LẠT" required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold text-navy">Mã Giảm Giá (Coupon Code):</label>
+                        <input type="text" th:field="*{code}" class="form-control text-uppercase fw-bold" placeholder="SANGSUMMER20" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-navy">Mức Giảm Giá (%):</label>
+                        <input type="number" th:field="*{discountPercent}" class="form-control" placeholder="20" min="1" max="100" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-navy">Đối Tượng Áp Dụng:</label>
+                        <select th:field="*{targetAudience}" class="form-select fw-bold">
+                            <option value="ALL">🌐 Toàn Bộ Khách Hàng</option>
+                            <option value="VIP_ONLY">👑 Chỉ Khách Hàng Thân Thiết (VIP)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-navy">Ngày Bắt Đầu:</label>
+                        <input type="date" th:field="*{startDate}" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-navy">Ngày Kết Thúc:</label>
+                        <input type="date" th:field="*{endDate}" class="form-control" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-navy">Hình Ảnh Banner Quảng Cáo (Không bắt buộc):</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                        <input type="hidden" th:field="*{bannerImage}" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold text-navy">Mô Tả Chi Tiết Chương Trình Khuyến Mãi:</label>
+                        <textarea th:field="*{description}" class="form-control" rows="4" placeholder="Nhập điều kiện áp dụng, đối tượng khách hàng nhận ưu đãi..."></textarea>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" th:field="*{active}" id="activeSwitch">
+                            <label class="form-check-label fw-bold text-navy" for="activeSwitch">Kích Hoạt Chương Trình Khuyến Mãi Ngay Khi Lưu</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a th:href="@{/admin/promotions}" class="btn btn-light px-4">Hủy</a>
+                    <button type="submit" class="btn btn-gold px-4 fw-bold"><i class="bi bi-save me-1"></i> LƯU KHUYẾN MÃI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

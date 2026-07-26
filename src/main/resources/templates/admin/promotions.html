@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/layout/admin-base :: adminLayout(~{::title}, ~{::#content})}">
+<head>
+    <title>Quản Lý Khuyến Mãi - SANG Admin</title>
+</head>
+<body>
+    <div id="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="brand-font text-navy mb-0"><i class="bi bi-ticket-perforated-fill me-2 text-warning"></i> Quản Lý Chương Trình Khuyến Mãi</h3>
+                <p class="small text-muted mb-0">Tạo mới, quản lý mã ưu đãi, đối tượng áp dụng và thời gian áp dụng</p>
+            </div>
+            <a th:href="@{/admin/promotions/new}" class="btn btn-gold fw-bold"><i class="bi bi-plus-circle me-1"></i> THÊM KHUYẾN MÃI MỚI</a>
+        </div>
+
+        <!-- Target Audience Filter Bar -->
+        <div class="card border-0 shadow-sm rounded-main p-3 mb-4">
+            <form th:action="@{/admin/promotions}" method="get" class="row g-3 align-items-center">
+                <div class="col-md-5 col-lg-4">
+                    <label class="form-label fw-bold text-navy small mb-1"><i class="bi bi-people-fill me-1 text-gold"></i> Lọc Theo Đối Tượng Áp Dụng:</label>
+                    <select name="targetAudience" class="form-select" onchange="this.form.submit()">
+                        <option value="" th:selected="${targetAudience == null || targetAudience == ''}">Tất cả đối tượng áp dụng</option>
+                        <option value="ALL" th:selected="${targetAudience == 'ALL'}">Toàn Bộ Khách Hàng</option>
+                        <option value="VIP_ONLY" th:selected="${targetAudience == 'VIP_ONLY'}">Chỉ Khách Hàng Thân Thiết (VIP)</option>
+                    </select>
+                </div>
+                <div class="col-md-3 text-md-end pt-md-4">
+                    <button type="button" class="btn btn-outline-navy btn-sm rounded-pill px-3 me-1" onclick="openTableSettingsModal()" title="Cấu hình ẩn/hiện cột">
+                        <i class="bi bi-table fs-5 text-warning"></i>
+                    </button>
+                    <a th:href="@{/admin/promotions}" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Xóa bộ lọc">
+                        <i class="bi bi-arrow-counterclockwise fs-5"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-main overflow-hidden">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-navy text-white">
+                    <tr>
+                        <th class="py-3 px-3">ID</th>
+                        <th class="py-3">Mã Khuyến Mãi</th>
+                        <th class="py-3">Tiêu Đề Chương Trình</th>
+                        <th class="py-3">Giảm Giá (%)</th>
+                        <th class="py-3">Đối Tượng Áp Dụng</th>
+                        <th class="py-3">Thời Gian Áp Dụng</th>
+                        <th class="py-3">Trạng Thái</th>
+                        <th class="py-3 text-end px-3">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${promotions}">
+                        <td class="px-3" th:text="${p.id}">1</td>
+                        <td>
+                            <!-- Black text on gold badge for maximum high contrast visibility -->
+                            <span class="badge bg-warning text-dark fw-bold fs-6 px-3 py-2 border border-dark shadow-sm" style="color: #000000 !important; font-weight: 800;" th:text="${p.code}">SUMMER20</span>
+                        </td>
+                        <td class="fw-bold text-navy" th:text="${p.title}">Tiêu đề khuyến mãi</td>
+                        <td>
+                            <span class="badge bg-danger px-3 py-2 fw-bold" th:text="'-' + ${p.discountPercent} + '%'">-20%</span>
+                        </td>
+                        <td>
+                            <span class="badge px-3 py-2 rounded-pill"
+                                  th:classappend="${p.targetAudience == 'VIP_ONLY'} ? 'bg-dark text-warning border border-warning' : 'bg-info text-dark'"
+                                  th:text="${p.targetAudience == 'VIP_ONLY'} ? '👑 Khách Hàng VIP' : '🌐 Toàn Bộ Khách'">Toàn bộ</span>
+                        </td>
+                        <td class="small text-muted">
+                            <i class="bi bi-calendar-event me-1 text-primary"></i>
+                            <span th:text="${p.startDate != null ? p.startDate : 'Bắt đầu'}">01/06/2026</span> ➔ 
+                            <span th:text="${p.endDate != null ? p.endDate : 'Vĩnh viễn'}">31/08/2026</span>
+                        </td>
+                        <td>
+                            <form th:action="@{'/admin/promotions/toggle/' + ${p.id}}" method="post">
+                                <button type="submit" class="btn btn-sm rounded-pill fw-bold" 
+                                        th:classappend="${p.active} ? 'btn-success' : 'btn-secondary'"
+                                        th:text="${p.active} ? 'Đang Hoạt Động' : 'Đã Tắt'">Hoạt động</button>
+                            </form>
+                        </td>
+                        <td class="text-end px-3">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a th:href="@{'/admin/promotions/edit/' + ${p.id}}" class="btn btn-outline-dark btn-sm rounded-circle" title="Sửa"><i class="bi bi-pencil"></i></a>
+                                <form th:action="@{'/admin/promotions/delete/' + ${p.id}}" method="post">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle" onclick="return confirm('Xóa khuyến mãi này?');" title="Xóa"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+<head>
+    <title>Ưu Đãi & Khuyến Mãi - SANG Homestay</title>
+</head>
+<body>
+    <div id="content" class="container py-5">
+        <div class="text-center mb-5">
+            <span class="badge bg-gold-subtle text-gold px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">Đặc Quyền Nghỉ Dưỡng</span>
+            <h2 class="brand-font text-navy fw-bold fs-1">Chương Trình Ưu Đãi & Khuyến Mãi Hấp Dẫn</h2>
+            <p class="text-muted max-w-2xl mx-auto">Khám phá các ưu đãi độc quyền giảm giá phòng, villa nghỉ dưỡng cao cấp tại SANG Homestay</p>
+        </div>
+
+        <div th:if="${#lists.isEmpty(promotions)}" class="text-center py-5">
+            <div class="display-1 text-muted mb-3"><i class="bi bi-ticket-perforated"></i></div>
+            <h4 class="brand-font text-navy">Hiện chưa có chương trình khuyến mãi nào áp dụng</h4>
+            <p class="text-muted">Vui lòng quay lại sau để cập nhật các ưu đãi mới nhất từ SANG Homestay nhé!</p>
+            <a th:href="@{/homestays}" class="btn btn-gold fw-bold px-4 mt-2">Khám Phá Homestay</a>
+        </div>
+
+        <div class="row g-4" th:unless="${#lists.isEmpty(promotions)}">
+            <div class="col-md-6 col-lg-4" th:each="p : ${promotions}">
+                <div class="card border-0 shadow-sm rounded-main overflow-hidden h-100 position-relative">
+                    <div class="position-relative">
+                        <img th:src="${p.bannerImage}" class="card-img-top" style="height: 200px; object-fit: cover;" th:alt="${p.title}">
+                        <div class="position-absolute top-0 end-0 bg-danger text-white fw-bold px-3 py-1 rounded-start mt-3 shadow-sm">
+                            GIẢM <span th:text="${p.discountPercent} + '%'">20%</span>
+                        </div>
+                        <div th:if="${p.targetAudience == 'VIP_ONLY'}" class="position-absolute top-0 start-0 bg-navy text-gold fw-bold px-3 py-1 rounded-end mt-3 shadow-sm border-end border-warning">
+                            👑 ĐẶC QUYỀN VIP
+                        </div>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-2">
+                            <!-- Black text on yellow/gold background for high legibility -->
+                            <span class="badge bg-warning text-dark fw-bold px-3 py-2 me-2 border border-dark" style="color: #000000 !important; font-weight: 800;" th:text="${p.code}">MÃ CODE</span>
+                            <span class="small text-muted"><i class="bi bi-clock me-1"></i> Có hiệu lực</span>
+                        </div>
+                        <h5 class="brand-font text-navy fw-bold fs-6 mb-2" th:text="${p.title}">Tên chương trình</h5>
+                        <p class="card-text small text-muted mb-3 flex-grow-1" th:text="${p.description}">Mô tả ưu đãi</p>
+
+                        <div class="pt-3 border-top d-flex justify-content-between align-items-center mt-auto">
+                            <div class="small text-muted">
+                                Hạn dùng: <b class="text-navy" th:text="${p.endDate != null ? p.endDate : 'Đang diễn ra'}">31/08/2026</b>
+                            </div>
+                            <a th:href="@{/homestays}" class="btn btn-outline-warning btn-sm text-dark fw-bold px-3 rounded-pill">Sử dụng ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

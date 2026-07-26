@@ -1,0 +1,18 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE / Editor files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# System / OS files
+.DS_Store
+Thumbs.db
+
+# Temporary scratch scripts & logs
+*.log
+check_user_data.py
