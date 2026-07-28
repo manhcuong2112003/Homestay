@@ -73,8 +73,13 @@ public class SecurityConfig {
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout=true")
                         .invalidateHttpSession(true)
-                        .deleteCookies("JSESSIONID")
+                        .deleteCookies("JSESSIONID", "remember-me")
                         .permitAll())
+                .rememberMe(remember -> remember
+                        .key("sangHomestaySecretKey")
+                        .tokenValiditySeconds(7 * 24 * 60 * 60) // 7 days
+                        .rememberMeParameter("remember-me")
+                        .userDetailsService(userDetailsService))
                 .userDetailsService(userDetailsService);
 
         return http.build();

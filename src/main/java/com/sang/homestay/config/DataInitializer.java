@@ -40,10 +40,6 @@ public class DataInitializer implements CommandLineRunner {
         // 2. Ensure System Admins Exist
         User admin = userRepository.findByUsername("admin").orElse(null);
         if (admin == null) {
-            Set<Role> roles = new HashSet<>();
-            roles.add(adminRole);
-            roles.add(customerRole);
-
             admin = User.builder()
                     .username("admin")
                     .email("admin@sanghomestay.vn")
@@ -52,24 +48,17 @@ public class DataInitializer implements CommandLineRunner {
                     .phone("0901234567")
                     .avatar("/images/avatars/admin.png")
                     .enabled(true)
-                    .roles(roles)
+                    .roles(new HashSet<>(Collections.singleton(adminRole)))
                     .build();
             userRepository.save(admin);
         } else {
             admin.setPassword(encodedPassword);
-            Set<Role> roles = admin.getRoles();
-            roles.add(adminRole);
-            roles.add(customerRole);
-            admin.setRoles(roles);
+            admin.setRoles(new HashSet<>(Collections.singleton(adminRole)));
             userRepository.save(admin);
         }
 
         User vincentAdmin = userRepository.findByEmail("vincent.hym.3@gmail.com").orElse(null);
         if (vincentAdmin == null) {
-            Set<Role> roles = new HashSet<>();
-            roles.add(adminRole);
-            roles.add(customerRole);
-
             vincentAdmin = User.builder()
                     .username("vincent_admin")
                     .email("vincent.hym.3@gmail.com")
@@ -78,15 +67,12 @@ public class DataInitializer implements CommandLineRunner {
                     .phone("0988776655")
                     .avatar("/images/avatars/admin.png")
                     .enabled(true)
-                    .roles(roles)
+                    .roles(new HashSet<>(Collections.singleton(adminRole)))
                     .build();
             userRepository.save(vincentAdmin);
         } else {
             vincentAdmin.setPassword(encodedPassword);
-            Set<Role> roles = vincentAdmin.getRoles();
-            roles.add(adminRole);
-            roles.add(customerRole);
-            vincentAdmin.setRoles(roles);
+            vincentAdmin.setRoles(new HashSet<>(Collections.singleton(adminRole)));
             userRepository.save(vincentAdmin);
         }
 
@@ -103,14 +89,25 @@ public class DataInitializer implements CommandLineRunner {
                     .phone("0987654321")
                     .avatar("/images/avatars/user1.png")
                     .enabled(true)
-                    .roles(Collections.singleton(staffRole))
+                    .roles(new HashSet<>(Collections.singleton(staffRole)))
                     .build();
             userRepository.save(cuongStaff);
         } else {
-            Set<Role> roles = cuongStaff.getRoles();
-            roles.add(staffRole);
-            cuongStaff.setRoles(roles);
+            cuongStaff.setRoles(new HashSet<>(Collections.singleton(staffRole)));
             userRepository.save(cuongStaff);
+        }
+
+        // Cleanup any users with duplicate/multiple roles (Admin is Admin, Staff is Staff)
+        for (User u : userRepository.findAll()) {
+            boolean hasAdmin = u.getRoles().stream().anyMatch(r -> r.getName().equals("ROLE_ADMIN"));
+            boolean hasStaff = u.getRoles().stream().anyMatch(r -> r.getName().equals("ROLE_STAFF"));
+            if (hasAdmin) {
+                u.setRoles(new HashSet<>(Collections.singleton(adminRole)));
+                userRepository.save(u);
+            } else if (hasStaff) {
+                u.setRoles(new HashSet<>(Collections.singleton(staffRole)));
+                userRepository.save(u);
+            }
         }
 
         // 3. Create or update Customer 1 - 5 Accounts

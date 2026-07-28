@@ -250,6 +250,15 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
+    public List<Booking> getAllBookings(String sortOrder) {
+        if ("newest".equalsIgnoreCase(sortOrder)) {
+            return bookingRepository.findAll(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+        } else {
+            return bookingRepository.findAll(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.ASC, "createdAt"));
+        }
+    }
+
+    @Override
     @Transactional
     public void updateBookingStatus(Long id, String status) {
         Booking booking = getBookingById(id);

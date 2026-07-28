@@ -51,6 +51,10 @@ public class Booking {
     @Builder.Default
     private Integer totalNights = 1;
 
+    @Column(name = "booking_channel", length = 50)
+    @Builder.Default
+    private String bookingChannel = "Trực tiếp";
+
     @Column(name = "original_price", precision = 12, scale = 2)
     private BigDecimal originalPrice;
 

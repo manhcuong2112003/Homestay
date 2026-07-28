@@ -128,12 +128,34 @@ Mở Terminal tại thư mục gốc dự án:
 
 ---
 
-## 🧪 CHẠY UNIT TEST & INTEGRATION TEST AUTOMATION
+## 🧪 HỆ THỐNG KIỂM THỬ TỰ ĐỘNG & BÁO CÁO (QA TESTING)
 
-Để chạy bộ kiểm thử tự động nâng hạng VIP & logic nghiệp vụ:
+### 1. Kiểm Thử Tích Hợp (JUnit Integration Tests)
+Để chạy bộ kiểm thử tích hợp tự động hóa quy trình nâng hạng VIP và logic nghiệp vụ trên Backend:
 ```bash
 .\mvnw test -Dtest=VipRankUpgradeIntegrationTest
 ```
+
+### 2. Kiểm Thử Giao Diện Đầu Cuối (Selenium E2E Automated Tests)
+Hệ thống được trang bị kịch bản kiểm thử tự động hóa E2E toàn diện bằng **Selenium (Python)** chạy trên Chrome Headless để kiểm tra luồng nghiệp vụ:
+*Đăng nhập Admin ➔ Thêm Nhân Viên ➔ Thêm Phòng ➔ Khách Hàng Đặt Phòng ➔ Thanh Toán Giả Lập ➔ Xuất Hóa Đơn ➔ Admin Đối Soát Đơn Hàng.*
+
+Để cài đặt thư viện kiểm thử và khởi chạy bộ test:
+```bash
+# Cài đặt thư viện cần thiết
+pip install selenium webdriver-manager openpyxl
+
+# Chạy test suite Selenium
+python run_selenium_e2e.py
+```
+*Các ảnh chụp màn hình minh chứng quá trình test được lưu tự động tại thư mục [test-report/screenshots/](file:///e:/trong%20nh%C3%A0/DATN_homestay/test-report/screenshots).*
+
+### 3. Báo Cáo Kiểm Thử (Excel & Markdown Reports)
+Tất cả kết quả kiểm thử, danh sách lỗi và tổng quan kiểm thử đã được lập báo cáo tự động tại thư mục [test-report/](file:///e:/trong%20nh%C3%A0/DATN_homestay/test-report):
+- 📊 [TestReport.xlsx](file:///e:/trong%20nh%C3%A0/DATN_homestay/test-report/TestReport.xlsx): Chi tiết 14 sheet với hơn 120+ test cases.
+- 🐞 [BugReport.xlsx](file:///e:/trong%20nh%C3%A0/DATN_homestay/test-report/BugReport.xlsx): Danh sách và mức độ ưu tiên của các bug phát hiện.
+- 📈 [TestSummary.xlsx](file:///e:/trong%20nh%C3%A0/DATN_homestay/test-report/TestSummary.xlsx): Tóm tắt tỷ lệ PASS/FAIL trực quan.
+- 📝 [Testing_Report.md](file:///e:/trong%20nh%C3%A0/DATN_homestay/Testing_Report.md): Báo cáo tóm tắt bằng Markdown hiển thị kèm hình ảnh.
 
 ---
 

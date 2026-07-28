@@ -15,5 +15,6 @@ public interface BookingService {
     Booking getBookingById(Long id);
     void cancelBooking(Long bookingId, String username);
     List<Booking> getAllBookings();
+    List<Booking> getAllBookings(String sortOrder);
     void updateBookingStatus(Long id, String status);
 }

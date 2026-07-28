@@ -21,8 +21,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.time.format.DateTimeFormatter;
 
 import java.math.BigDecimal;
 import org.springframework.data.domain.Page;
@@ -50,17 +52,158 @@ public class AdminController {
     private final RoomImageRepository roomImageRepository;
     private final EmailService emailService;
     private final PromotionService promotionService;
+    private final ExcelExportService excelExportService;
 
     @Value("${app.upload.dir:src/main/resources/static/uploads}")
     private String uploadDir;
 
     @GetMapping
-    public String dashboard(Model model) {
+    public String dashboard(@RequestParam(value = "filterType", defaultValue = "month") String filterType,
+                            @RequestParam(value = "startDate", required = false) String paramStartDateStr,
+                            @RequestParam(value = "endDate", required = false) String paramEndDateStr,
+                            Model model) {
+        
+        LocalDate paramStartDate = null;
+        if (paramStartDateStr != null && !paramStartDateStr.isBlank()) {
+            try {
+                paramStartDate = LocalDate.parse(paramStartDateStr);
+            } catch (Exception e) {}
+        }
+        
+        LocalDate paramEndDate = null;
+        if (paramEndDateStr != null && !paramEndDateStr.isBlank()) {
+            try {
+                paramEndDate = LocalDate.parse(paramEndDateStr);
+            } catch (Exception e) {}
+        }
+        
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime start;
+        LocalDateTime end;
+
+        if (paramStartDate != null) {
+            start = paramStartDate.atStartOfDay();
+        } else {
+            // Default based on filterType
+            if ("day".equals(filterType)) {
+                start = now.minusDays(30).toLocalDate().atStartOfDay();
+            } else if ("year".equals(filterType)) {
+                start = now.minusYears(5).toLocalDate().atStartOfDay();
+            } else {
+                start = now.minusMonths(11).withDayOfMonth(1).toLocalDate().atStartOfDay(); // Default to last 12 months
+            }
+        }
+
+        if (paramEndDate != null) {
+            end = paramEndDate.plusDays(1).atStartOfDay();
+        } else {
+            end = now.plusDays(1).toLocalDate().atStartOfDay();
+        }
+
+        model.addAttribute("filterType", filterType);
+        model.addAttribute("startDate", start.toLocalDate());
+        model.addAttribute("endDate", end.minusDays(1).toLocalDate());
+
+        List<Booking> filteredBookings = bookingRepository.findSuccessfulBookingsByDateRange(start, end);
+
+        // Calculate KPIs based on the filtered period
+        BigDecimal filteredRevenue = filteredBookings.stream().map(Booking::getTotalPrice).filter(Objects::nonNull).reduce(BigDecimal.ZERO, BigDecimal::add);
+        Integer filteredNights = filteredBookings.stream().map(Booking::getTotalNights).filter(Objects::nonNull).mapToInt(Integer::intValue).sum();
+        BigDecimal filteredAdr = (filteredNights > 0) ? filteredRevenue.divide(new BigDecimal(filteredNights), 0, java.math.RoundingMode.HALF_UP) : BigDecimal.ZERO;
+        
+        // Group by Date for Chart
+        Map<String, BigDecimal> groupedRevenue = new LinkedHashMap<>();
+        DateTimeFormatter dtf;
+        if ("day".equals(filterType)) {
+            dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        } else if ("year".equals(filterType)) {
+            dtf = DateTimeFormatter.ofPattern("yyyy");
+        } else {
+            dtf = DateTimeFormatter.ofPattern("yyyy-MM");
+        }
+        
+        for (Booking b : filteredBookings) {
+            if (b.getCreatedAt() != null && b.getTotalPrice() != null) {
+                String key = b.getCreatedAt().format(dtf);
+                groupedRevenue.merge(key, b.getTotalPrice(), BigDecimal::add);
+            }
+        }
+        
+        // Convert to sorted lists for Chart.js
+        List<String> chartLabels = new ArrayList<>(groupedRevenue.keySet());
+        Collections.sort(chartLabels);
+        List<BigDecimal> chartData = new ArrayList<>();
+        for (String label : chartLabels) {
+            chartData.add(groupedRevenue.get(label));
+        }
+
+        Long newBookings = bookingRepository.countBookingsByStatusAndDateRange("CONFIRMED", start, end);
+        Long cancelledBookings = bookingRepository.countBookingsByStatusAndDateRange("CANCELLED", start, end);
+
+        model.addAttribute("filteredRevenue", filteredRevenue);
+        model.addAttribute("filteredAdr", filteredAdr);
+        
+        // Provide the Chart data
+        model.addAttribute("chartLabels", chartLabels);
+        model.addAttribute("chartData", chartData);
+        model.addAttribute("newBookings", newBookings != null ? newBookings : 0);
+        model.addAttribute("cancelledBookings", cancelledBookings != null ? cancelledBookings : 0);
+
+        // Static KPIs
         model.addAttribute("totalUsers", userService.getAllUsers().size());
         model.addAttribute("totalHomestays", homestayService.getAllHomestays().size());
         model.addAttribute("totalBookings", bookingService.getAllBookings().size());
-        model.addAttribute("totalRevenue", bookingRepository.calculateTotalRevenue() != null ? bookingRepository.calculateTotalRevenue() : 0);
-        model.addAttribute("recentBookings", bookingService.getAllBookings());
+        model.addAttribute("totalRevenueAllTime", bookingRepository.calculateTotalRevenue() != null ? bookingRepository.calculateTotalRevenue() : 0);
+
+        Long occupiedRooms = roomRepository.countOccupiedRoomsToday(now.toLocalDate());
+        Long totalRooms = (long) roomRepository.findAll().size();
+        Long availableRooms = totalRooms - (occupiedRooms != null ? occupiedRooms : 0L);
+        Double occupancyRate = totalRooms > 0 ? (occupiedRooms != null ? occupiedRooms.doubleValue() : 0.0) / totalRooms * 100 : 0.0;
+
+        // Top Homestays by Booking Count
+        Map<String, Long> topHomestaysCount = new HashMap<>();
+        List<Homestay> allHomestays = homestayService.getAllHomestays();
+        if (allHomestays != null) {
+            for (Homestay hs : allHomestays) {
+                if (hs.getName() != null) {
+                    topHomestaysCount.put(hs.getName(), 0L);
+                }
+            }
+        }
+
+        for (Booking b : filteredBookings) {
+            if (b.getDetails() != null) {
+                Set<String> homestayNames = new HashSet<>();
+                for (com.sang.homestay.entity.BookingDetail detail : b.getDetails()) {
+                    if (detail.getRoom() != null && detail.getRoom().getHomestay() != null) {
+                        homestayNames.add(detail.getRoom().getHomestay().getName());
+                    }
+                }
+                for (String hsName : homestayNames) {
+                    topHomestaysCount.put(hsName, topHomestaysCount.getOrDefault(hsName, 0L) + 1);
+                }
+            }
+        }
+        
+        List<Map.Entry<String, Long>> sortedHomestays = new ArrayList<>(topHomestaysCount.entrySet());
+        sortedHomestays.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+        
+        List<String> topHomestayLabels = new ArrayList<>();
+        List<Long> topHomestayData = new ArrayList<>();
+        for (int i = 0; i < sortedHomestays.size(); i++) {
+            topHomestayLabels.add(sortedHomestays.get(i).getKey());
+            topHomestayData.add(sortedHomestays.get(i).getValue());
+        }
+
+        model.addAttribute("topHomestayLabels", topHomestayLabels);
+        model.addAttribute("topHomestayData", topHomestayData);
+
+        List<Booking> todayCheckInOut = bookingRepository.findCheckInOutToday(now.toLocalDate());
+
+        model.addAttribute("availableRooms", availableRooms);
+        model.addAttribute("occupancyRate", occupancyRate);
+        model.addAttribute("todayCheckInOut", todayCheckInOut);
+
         return "admin/dashboard";
     }
 
@@ -547,8 +690,9 @@ public class AdminController {
     public String listBookings(
             @RequestParam(value = "status", required = false) String status,
             @RequestParam(value = "keyword", required = false) String keyword,
+            @RequestParam(value = "sortOrder", required = false, defaultValue = "newest") String sortOrder,
             Model model) {
-        List<Booking> list = bookingService.getAllBookings();
+        List<Booking> list = bookingService.getAllBookings(sortOrder);
 
         if (status != null && !status.isBlank()) {
             list = list.stream()
@@ -579,6 +723,7 @@ public class AdminController {
         model.addAttribute("bookings", list);
         model.addAttribute("statusFilter", status != null ? status : "");
         model.addAttribute("keyword", keyword != null ? keyword : "");
+        model.addAttribute("sortOrder", sortOrder);
         return "admin/bookings";
     }
 
@@ -632,6 +777,13 @@ public class AdminController {
     // ==========================================
     // EXPORT FILE FEATURES (Excel/CSV với UTF-8 BOM)
     // ==========================================
+    @GetMapping("/export/excel-all")
+    public void exportAllExcel(HttpServletResponse response) throws IOException {
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=SangHomestay_Report_All.xlsx");
+        excelExportService.exportAllDataToExcel(response);
+    }
+
     @GetMapping("/export/dashboard")
     public void exportDashboard(HttpServletResponse response) throws IOException {
         setupCsvHeader(response, "Baocao_DoanhThu_SangHomestay.csv");

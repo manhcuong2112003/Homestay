@@ -5,65 +5,355 @@
 </head>
 <body>
     <div id="content">
+        <!-- Google Fonts & Custom CSS for Premium Dashboard -->
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            .kpi-card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                padding: 1.5rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            }
+            .kpi-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .kpi-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+            }
+            .kpi-card.kpi-revenue::before { background: linear-gradient(90deg, #d4af37, #f39c12); }
+            .kpi-card.kpi-occupancy::before { background: linear-gradient(90deg, #2ecc71, #1abc9c); }
+            .kpi-card.kpi-adr::before { background: linear-gradient(90deg, #9b59b6, #8e44ad); }
+            .kpi-card.kpi-rooms::before { background: linear-gradient(90deg, #3498db, #2980b9); }
+            
+            .kpi-title {
+                font-size: 0.8rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #64748b;
+                margin-bottom: 0.5rem;
+            }
+            .kpi-value {
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: #0f172a;
+                font-family: 'Outfit', sans-serif;
+            }
+            .kpi-icon {
+                position: absolute;
+                right: 1.25rem;
+                bottom: 1.25rem;
+                font-size: 2.2rem;
+                opacity: 0.12;
+                transition: all 0.3s ease;
+            }
+            .kpi-card:hover .kpi-icon {
+                transform: scale(1.1) rotate(5deg);
+                opacity: 0.22;
+            }
+            .premium-card {
+                background: #ffffff;
+                border-radius: 16px;
+                border: 1px solid #e2e8f0;
+                padding: 1.75rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            }
+            .premium-table {
+                border-collapse: separate;
+                border-spacing: 0 8px;
+            }
+            .premium-table thead th {
+                border: none;
+                color: #64748b;
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 0.75rem;
+                letter-spacing: 0.05em;
+                padding: 12px 16px;
+            }
+            .premium-table tbody tr {
+                background: #f8fafc;
+                transition: all 0.2s ease;
+            }
+            .premium-table tbody tr:hover {
+                background: #f1f5f9;
+                transform: translateY(-1px);
+            }
+            .premium-table tbody td {
+                border: none;
+                padding: 14px 16px;
+            }
+            .premium-table tbody tr td:first-child {
+                border-top-left-radius: 10px;
+                border-bottom-left-radius: 10px;
+            }
+            .premium-table tbody tr td:last-child {
+                border-top-right-radius: 10px;
+                border-bottom-right-radius: 10px;
+            }
+            .badge-checkin {
+                background-color: rgba(52, 152, 219, 0.12);
+                color: #2980b9;
+                font-weight: 600;
+                border-radius: 30px;
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+            .badge-checkout {
+                background-color: rgba(243, 156, 18, 0.12);
+                color: #d35400;
+                font-weight: 600;
+                border-radius: 30px;
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+        </style>
+
+        <!-- html2pdf.js -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="brand-font text-navy mb-0"><i class="bi bi-speedometer2 me-2"></i> Báo Cáo Dashboard Tổng Quan</h2>
-            <a th:href="@{/admin/export/dashboard}" class="btn btn-success fw-bold">
-                <i class="bi bi-file-earmark-excel-fill me-1"></i> XUẤT BÁO CÁO DOANH THU (EXCEL)
-            </a>
-        </div>
-
-        <!-- Key Metric Cards -->
-        <div class="row g-3 mb-4">
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm rounded-main p-3 bg-white border-start border-primary border-4">
-                    <div class="text-muted small">TỔNG KHÁCH HÀNG</div>
-                    <div class="fs-3 font-weight-bold text-navy" th:text="${totalUsers}">0</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm rounded-main p-3 bg-white border-start border-warning border-4">
-                    <div class="text-muted small">HOMESTAY VẬN HÀNH</div>
-                    <div class="fs-3 font-weight-bold text-navy" th:text="${totalHomestays}">0</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm rounded-main p-3 bg-white border-start border-info border-4">
-                    <div class="text-muted small">TỔNG ĐƠN BOOKING</div>
-                    <div class="fs-3 font-weight-bold text-navy" th:text="${totalBookings}">0</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card border-0 shadow-sm rounded-main p-3 bg-white border-start border-success border-4">
-                    <div class="text-muted small">TỔNG DOANH THU</div>
-                    <div class="fs-4 font-weight-bold text-gold" th:text="${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</div>
-                </div>
+            <div>
+                <button type="button" class="btn btn-outline-danger fw-bold me-2" onclick="exportDashboardToPdf()">
+                    <i class="bi bi-file-earmark-pdf-fill me-1"></i> XUẤT PDF
+                </button>
+                <a th:href="@{/admin/export/excel-all}" class="btn btn-success fw-bold">
+                    <i class="bi bi-file-earmark-excel-fill me-1"></i> XUẤT BÁO CÁO TOÀN HỆ THỐNG (EXCEL)
+                </a>
             </div>
         </div>
 
-        <!-- Revenue Chart.js Canvas -->
-        <div class="card border-0 shadow-sm rounded-main p-4 mb-4">
-            <h5 class="brand-font text-navy mb-3"><i class="bi bi-graph-up-arrow me-2 text-warning"></i> Biểu Đồ Doanh Thu & Tỷ Lệ Lấp Đầy Phòng</h5>
-            <canvas id="revenueChart" height="100"></canvas>
+        <form method="get" action="/admin" class="mb-4 d-flex align-items-end gap-3 bg-white p-3 rounded-main shadow-sm">
+            <div>
+                <label class="form-label text-muted small mb-1">Kiểu lọc biểu đồ</label>
+                <select name="filterType" class="form-select">
+                    <option value="day" th:selected="${filterType == 'day'}">Theo Ngày</option>
+                    <option value="month" th:selected="${filterType == 'month'}">Theo Tháng</option>
+                    <option value="year" th:selected="${filterType == 'year'}">Theo Năm</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label text-muted small mb-1">Từ ngày</label>
+                <input type="date" name="startDate" class="form-control" th:value="${startDate}">
+            </div>
+            <div>
+                <label class="form-label text-muted small mb-1">Đến ngày</label>
+                <input type="date" name="endDate" class="form-control" th:value="${endDate}">
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary fw-bold"><i class="bi bi-funnel-fill me-1"></i> Lọc Dữ Liệu</button>
+            </div>
+        </form>
+
+        <div id="dashboardPrintArea">
+            <!-- Key Metric Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-revenue">
+                        <div class="kpi-title">DOANH THU (KỲ LỌC)</div>
+                        <div class="kpi-value text-gold" th:text="${#numbers.formatDecimal(filteredRevenue, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</div>
+                        <i class="bi bi-wallet2 kpi-icon text-warning"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-occupancy">
+                        <div class="kpi-title">TỶ LỆ LẤP ĐẦY PHÒNG</div>
+                        <div class="kpi-value text-success" th:text="${#numbers.formatDecimal(occupancyRate, 1, 'COMMA', 1, 'POINT')} + '%'">0%</div>
+                        <i class="bi bi-percent kpi-icon text-success"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-adr">
+                        <div class="kpi-title">ADR (GIÁ TB ĐÊM)</div>
+                        <div class="kpi-value text-purple" th:text="${#numbers.formatDecimal(filteredAdr, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</div>
+                        <i class="bi bi-cash-stack kpi-icon text-primary"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-rooms">
+                        <div class="kpi-title">PHÒNG TRỐNG HÔM NAY</div>
+                        <div class="kpi-value text-info" th:text="${availableRooms}">0</div>
+                        <i class="bi bi-house-check-fill kpi-icon text-info"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <!-- Revenue Trends Chart -->
+                <div class="col-md-12">
+                    <div class="premium-card">
+                        <h5 class="brand-font text-navy mb-3"><i class="bi bi-graph-up-arrow me-2 text-warning"></i> Doanh Thu Theo Kì Lọc</h5>
+                        <canvas id="revenueChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-3 mb-4">
+                <!-- Bookings Status Doughnut Chart -->
+                <div class="col-md-4">
+                    <div class="premium-card h-100">
+                        <h5 class="brand-font text-navy mb-3"><i class="bi bi-ui-checks me-2 text-warning"></i> Trạng Thái Đơn Tháng Này</h5>
+                        <canvas id="bookingStatusChart" height="200"></canvas>
+                    </div>
+                </div>
+                <!-- Top Homestays Bar Chart -->
+                <div class="col-md-8">
+                    <div class="premium-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="brand-font text-navy mb-0"><i class="bi bi-house-door-fill me-2 text-warning"></i> Xu Hướng Homestay Đặt Nhiều Nhất</h5>
+                            <div class="d-flex align-items-center">
+                                <label for="barThicknessSlider" class="form-label mb-0 me-2 small text-muted">Độ dày thanh</label>
+                                <input type="range" class="form-range" id="barThicknessSlider" min="1" max="5" step="0.5" value="2" style="width: 100px;">
+                                <span id="barThicknessVal" class="ms-2 small fw-bold text-primary">2.0</span>
+                            </div>
+                        </div>
+                        <div id="chartContainer" style="width: 100%; overflow-x: auto; overflow-y: hidden;">
+                            <div style="min-width: 100%; height: 400px;">
+                                <canvas id="topHomestayChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-card mb-4">
+                <h5 class="brand-font text-navy mb-3"><i class="bi bi-box-arrow-in-right me-2 text-warning"></i> Check-in / Check-out Hôm Nay</h5>
+                <div class="table-responsive">
+                    <table class="table premium-table align-middle mb-0 w-100">
+                        <thead>
+                            <tr>
+                                <th>Mã Đơn</th>
+                                <th>Khách Hàng</th>
+                                <th>Loại</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="b : ${todayCheckInOut}">
+                                <td class="fw-bold text-navy" th:text="${b.bookingCode}">BK-123</td>
+                                <td class="fw-semibold" th:text="${b.customerName}">Tên Khách</td>
+                                <td>
+                                    <span th:if="${b.checkInDate == #temporals.createToday()}" class="badge-checkin">Check-in</span>
+                                    <span th:if="${b.checkOutDate == #temporals.createToday()}" class="badge-checkout">Check-out</span>
+                                </td>
+                                <td th:text="${b.checkInDate}">Ngày CI</td>
+                                <td th:text="${b.checkOutDate}">Ngày CO</td>
+                            </tr>
+                            <tr th:if="${todayCheckInOut == null || todayCheckInOut.isEmpty()}">
+                                <td colspan="5" class="text-center text-muted py-4">Không có dữ liệu check-in/check-out hôm nay.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
+
+        <!-- Extract Data for JS -->
+        <script th:inline="javascript">
+            const newBookings = /*[[${newBookings}]]*/ 0;
+            const cancelledBookings = /*[[${cancelledBookings}]]*/ 0;
+            
+            const chartLabels = /*[[${chartLabels}]]*/ [];
+            const chartData = /*[[${chartData}]]*/ [];
+            
+            const topHomestayLabels = /*[[${topHomestayLabels}]]*/ [];
+            const topHomestayData = /*[[${topHomestayData}]]*/ [];
+        </script>
 
         <script>
             document.addEventListener('DOMContentLoaded', () => {
-                const ctx = document.getElementById('revenueChart').getContext('2d');
-                new Chart(ctx, {
-                    type: 'line',
+                // Revenue Chart
+                new Chart(document.getElementById('revenueChart').getContext('2d'), {
+                    type: 'bar',
                     data: {
-                        labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7'],
+                        labels: chartLabels.length > 0 ? chartLabels : ['Không có dữ liệu'],
                         datasets: [{
                             label: 'Doanh Thu (VNĐ)',
-                            data: [12000000, 18500000, 24000000, 31000000, 42000000, 58000000, 75000000],
-                            borderColor: '#D4AF37',
-                            backgroundColor: 'rgba(212, 175, 55, 0.1)',
-                            fill: true,
-                            tension: 0.3
+                            data: chartData.length > 0 ? chartData : [0],
+                            backgroundColor: 'rgba(212, 175, 55, 0.8)'
+                        }]
+                    },
+                    options: { scales: { y: { beginAtZero: true } } }
+                });
+
+                // Booking Status Chart
+                new Chart(document.getElementById('bookingStatusChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Đơn mới/Đang xử lý', 'Đã Hủy'],
+                        datasets: [{
+                            data: [newBookings, cancelledBookings],
+                            backgroundColor: ['#1cc88a', '#e74a3b']
                         }]
                     }
                 });
+
+                // Top Homestays Chart
+                const topHomestayChartInstance = new Chart(document.getElementById('topHomestayChart').getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: topHomestayLabels.length > 0 ? topHomestayLabels : ['Chưa có dữ liệu'],
+                        datasets: [{
+                            label: 'Số lượt đặt phòng',
+                            data: topHomestayData.length > 0 ? topHomestayData : [0],
+                            backgroundColor: '#36b9cc'
+                        }]
+                    },
+                    options: { 
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                    }
+                });
+
+                // Customize Bar Thickness Slider Event
+                const thicknessSlider = document.getElementById('barThicknessSlider');
+                const thicknessVal = document.getElementById('barThicknessVal');
+                const topHomestayCanvas = document.getElementById('topHomestayChart');
+                
+                // Base width per label
+                const baseWidth = 80;
+                const totalLabels = topHomestayLabels.length > 0 ? topHomestayLabels.length : 1;
+                
+                // Set initial width
+                const initialMultiplier = parseFloat(thicknessSlider.value);
+                const chartWrapper = topHomestayCanvas.parentElement;
+                chartWrapper.style.width = Math.max(chartWrapper.parentElement.clientWidth, baseWidth * totalLabels * initialMultiplier) + 'px';
+
+                if(thicknessSlider && topHomestayChartInstance) {
+                    thicknessSlider.addEventListener('input', function() {
+                        const val = parseFloat(this.value);
+                        thicknessVal.textContent = val.toFixed(1);
+                        
+                        // Increase canvas width based on multiplier (implicitly makes bars thicker while keeping gaps)
+                        chartWrapper.style.width = Math.max(chartWrapper.parentElement.clientWidth, baseWidth * totalLabels * val) + 'px';
+                        
+                        topHomestayChartInstance.update();
+                    });
+                }
             });
+
+            function exportDashboardToPdf() {
+                const element = document.getElementById('dashboardPrintArea');
+                html2pdf().from(element).set({
+                    margin: 10,
+                    filename: 'Dashboard_Report.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+                }).save();
+            }
         </script>
     </div>
 </body>

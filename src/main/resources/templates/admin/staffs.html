@@ -83,9 +83,8 @@
                         <td th:text="${s.email}">Email</td>
                         <td>
                             <span th:each="r : ${s.roles}">
-                                <span class="badge px-3 py-2 rounded-pill me-1"
-                                    th:classappend="${r.name == 'ROLE_ADMIN'} ? 'bg-danger' : 'bg-warning text-dark'"
-                                    th:text="${r.name == 'ROLE_ADMIN'} ? 'Quản Trị Viên (Admin)' : 'Nhân Viên (Staff)'">Role</span>
+                                <span th:if="${r.name == 'ROLE_ADMIN'}" class="badge bg-danger px-3 py-2 rounded-pill me-1">Quản Trị Viên (Admin)</span>
+                                <span th:if="${r.name == 'ROLE_STAFF'}" class="badge bg-warning text-dark px-3 py-2 rounded-pill me-1">Nhân Viên (Staff)</span>
                             </span>
                         </td>
                         <td>
