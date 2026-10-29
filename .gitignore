@@ -13,12 +13,25 @@ target/
 .DS_Store
 Thumbs.db
 
-# Temporary scratch scripts & logs
+# Temporary scratch scripts, logs, Word documents & diagram files
 *.log
+*.txt
+*.docx
+~$*
+.~lock.*
+*.puml
+*.mmd
+scratch/
+DATN_homestay
 check_user_data.py
+check_overlaps.py
+generate_mock_data.py
+docs/
 
 # Sensitive information
 .env
+.env.*
+!.env.example
 ACCOUNTS.txt
 
 # Test outputs & scripts

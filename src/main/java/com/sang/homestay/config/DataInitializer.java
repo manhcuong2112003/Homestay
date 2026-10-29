@@ -150,7 +150,7 @@ public class DataInitializer implements CommandLineRunner {
                     .phone("0945678901")
                     .avatar("/images/avatars/user2.png")
                     .enabled(true)
-                    .roles(Collections.singleton(customerRole))
+                    .roles(new HashSet<>(Collections.singleton(customerRole)))
                     .build();
             cVincent = userRepository.save(cVincent);
         } else {
@@ -169,7 +169,7 @@ public class DataInitializer implements CommandLineRunner {
                     .phone("0988776655")
                     .avatar("/images/avatars/user1.png")
                     .enabled(true)
-                    .roles(Collections.singleton(customerRole))
+                    .roles(new HashSet<>(Collections.singleton(customerRole)))
                     .build();
             cCuong = userRepository.save(cCuong);
         } else {
@@ -338,7 +338,7 @@ public class DataInitializer implements CommandLineRunner {
                     .bookingCount(count)
                     .totalSpent(spent)
                     .loyaltyPoints(points)
-                    .roles(Collections.singleton(customerRole))
+                    .roles(new HashSet<>(Collections.singleton(customerRole)))
                     .build();
             user = userRepository.save(user);
         } else {
@@ -461,6 +461,9 @@ public class DataInitializer implements CommandLineRunner {
         for (int i = 0; i < needed; i++) {
             Room room = rooms.get((i + user.getId().intValue()) % rooms.size());
             String code = "BK-" + user.getUsername().toUpperCase() + "-" + String.format("%03d", existing.size() + i + 1);
+            if (bookingRepository.findByBookingCode(code).isPresent()) {
+                code = code + "-" + (System.currentTimeMillis() % 10000) + "-" + i;
+            }
             LocalDate checkIn = startDate.plusDays(i * 6 + (user.getId() % 3));
             LocalDate checkOut = checkIn.plusDays(2);
             BigDecimal nightPrice = room.getPricePerNight();

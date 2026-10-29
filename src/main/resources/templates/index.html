@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/base :: layout(~{::title}, ~{::#content})}">
+
 <head>
     <title>SANG Homestay - Modern Luxury & AI Assistant Platform</title>
 </head>
+
 <body>
     <div id="content">
         <!-- Hero Banner with SANG Identity -->
@@ -11,21 +13,27 @@
                 <span class="sang-badge">
                     <i class="bi bi-stars"></i> BỘ BST HOMESTAY & LUXURY RETREATS HÀNG ĐẦU VIỆT NAM
                 </span>
-                
+
                 <h1 class="display-3 font-weight-bold text-white mb-3 brand-font">
                     SANG HOMESTAY <span class="text-gold-gradient">& RETREATS</span>
                 </h1>
-                
-                <p class="lead text-light opacity-90 mx-auto mb-3" style="max-width: 850px; font-size: 1.15rem; line-height: 1.7;">
-                    Khám phá bộ sưu tập Homestay & Villa độc bản tại <b>Đà Lạt, Sa Pa, Phú Quốc, Nha Trang, Hội An & Ninh Bình</b>. Tích hợp AI Trợ Lý Tư Vấn Đặt Phòng Thông Minh 24/7.
+
+                <p class="lead text-light opacity-90 mx-auto mb-3"
+                    style="max-width: 850px; font-size: 1.15rem; line-height: 1.7;">
+                    Khám phá bộ sưu tập Homestay & Villa độc bản tại <b>Đà Lạt, Sa Pa, Phú Quốc, Nha Trang, Hội An &
+                        Ninh Bình</b>. Tích hợp AI Trợ Lý Tư Vấn Đặt Phòng Thông Minh 24/7.
                 </p>
 
                 <!-- Hero Feature Highlights Bar -->
                 <div class="hero-stats-row">
-                    <span class="hero-stat-pill"><i class="bi bi-star-fill text-warning me-1"></i> 4.9/5.0 Đánh Giá Rất Tốt</span>
-                    <span class="hero-stat-pill"><i class="bi bi-house-heart-fill text-warning me-1"></i> 50+ Homestay & Villa Độc Bản</span>
-                    <span class="hero-stat-pill"><i class="bi bi-robot text-warning me-1"></i> Gemini AI Tư Vấn Trực Tuyến</span>
-                    <span class="hero-stat-pill"><i class="bi bi-file-earmark-pdf-fill text-warning me-1"></i> Hóa Đơn PDF Đặt Phòng Tức Thì</span>
+                    <span class="hero-stat-pill"><i class="bi bi-star-fill text-warning me-1"></i> 4.9/5.0 Đánh Giá Rất
+                        Tốt</span>
+                    <span class="hero-stat-pill"><i class="bi bi-house-heart-fill text-warning me-1"></i> 50+ Homestay &
+                        Villa Độc Bản</span>
+                    <span class="hero-stat-pill"><i class="bi bi-robot text-warning me-1"></i> Gemini AI Tư Vấn Trực
+                        Tuyến</span>
+                    <span class="hero-stat-pill"><i class="bi bi-file-earmark-pdf-fill text-warning me-1"></i> Hóa Đơn
+                        PDF Đặt Phòng Tức Thì</span>
                 </div>
 
                 <!-- Search Quick Bar -->
@@ -33,8 +41,10 @@
                     <form th:action="@{/homestays}" method="get" class="row g-3 align-items-center">
                         <div class="col-md-5">
                             <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0 text-warning"><i class="bi bi-geo-alt-fill"></i></span>
-                                <input type="text" name="keyword" class="form-control border-start-0" placeholder="Bạn muốn đến đâu? (Đà Lạt, Sa Pa, Nha Trang...)" />
+                                <span class="input-group-text bg-light border-end-0 text-warning"><i
+                                        class="bi bi-geo-alt-fill"></i></span>
+                                <input type="text" name="keyword" class="form-control border-start-0"
+                                    placeholder="Bạn muốn đến đâu? (Đà Lạt, Sa Pa, Nha Trang...)" />
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -62,7 +72,8 @@
                     <div class="sang-acronym-card">
                         <div class="sang-acronym-letter">S</div>
                         <div class="sang-acronym-title">Serenity</div>
-                        <div class="sang-acronym-desc">Bình yên tuyệt đối giữa không gian thiên nhiên resort cao cấp.</div>
+                        <div class="sang-acronym-desc">Bình yên tuyệt đối giữa không gian thiên nhiên resort cao cấp.
+                        </div>
                     </div>
                     <div class="sang-acronym-card">
                         <div class="sang-acronym-letter">A</div>
@@ -88,10 +99,12 @@
             <div class="container py-4">
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-end mb-4">
                     <div>
-                        <span class="text-gold text-uppercase fw-bold tracking-wider" style="font-size: 0.85rem;">BỘ BỘ BỘ BỘ BST NỔI BẬT</span>
+                        <span class="text-gold text-uppercase fw-bold tracking-wider" style="font-size: 0.85rem;">BỘ SƯU
+                            TẬP NỔI BẬT</span>
                         <h2 class="brand-font display-6 text-navy mb-0">Homestay Nổi Bật Được Yêu Thích</h2>
                     </div>
-                    <a th:href="@{/homestays}" class="btn btn-outline-dark btn-sm rounded-pill px-4 mt-3 mt-md-0">Xem tất cả <i class="bi bi-arrow-right ms-1"></i></a>
+                    <a th:href="@{/homestays}" class="btn btn-outline-dark btn-sm rounded-pill px-4 mt-3 mt-md-0">Xem
+                        tất cả <i class="bi bi-arrow-right ms-1"></i></a>
                 </div>
 
                 <div class="row g-4">
@@ -104,17 +117,23 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="small text-muted mb-1"><i class="bi bi-geo-alt me-1"></i> <span th:text="${hs.city}">Thành phố</span></div>
-                                <h5 class="card-title brand-font text-navy fs-6 mb-2" th:text="${hs.name}">Tên Homestay</h5>
-                                <p class="card-text small text-muted text-truncate mb-3" th:text="${hs.headline}">Mô tả ngắn</p>
-                                
+                                <div class="small text-muted mb-1"><i class="bi bi-geo-alt me-1"></i> <span
+                                        th:text="${hs.city}">Thành phố</span></div>
+                                <h5 class="card-title brand-font text-navy fs-6 mb-2" th:text="${hs.name}">Tên Homestay
+                                </h5>
+                                <p class="card-text small text-muted text-truncate mb-3" th:text="${hs.headline}">Mô tả
+                                    ngắn</p>
+
                                 <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                     <div class="homestay-price">
                                         <span class="d-block text-muted" style="font-size: 0.75rem;">Giá từ</span>
-                                        <span th:if="${#lists.size(hs.rooms) > 0}" th:text="${#numbers.formatDecimal(hs.rooms[0].pricePerNight, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">1.850.000 VNĐ</span>
+                                        <span th:if="${#lists.size(hs.rooms) > 0}"
+                                            th:text="${#numbers.formatDecimal(hs.rooms[0].pricePerNight, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">1.850.000
+                                            VNĐ</span>
                                         <span th:unless="${#lists.size(hs.rooms) > 0}">Liên hệ</span>
                                     </div>
-                                    <a th:href="@{'/homestays/' + ${hs.slug}}" class="btn btn-gold btn-sm px-3">Chi tiết</a>
+                                    <a th:href="@{'/homestays/' + ${hs.slug}}" class="btn btn-gold btn-sm px-3">Chi
+                                        tiết</a>
                                 </div>
                             </div>
                         </div>
@@ -128,20 +147,28 @@
             <div class="container py-4">
                 <div class="row align-items-center">
                     <div class="col-lg-7">
-                        <h2 class="brand-font display-5 text-gold-gradient mb-3 fw-bold">Bạn Chưa Biết Chọn Homestay Nào?</h2>
-                        <p class="lead mb-4" style="color: #FBF5E6; font-size: 1.18rem; line-height: 1.7; font-weight: 400;">
-                            <strong style="color: #FFE89C;">SANG AI Assistant</strong> hỗ trợ lập lịch trình du lịch, đề xuất căn hộ theo ngân sách và tư vấn tiện nghi phù hợp nhất với nhóm của bạn chỉ trong 3 giây.
+                        <h2 class="brand-font display-5 text-gold-gradient mb-3 fw-bold">Bạn Chưa Biết Chọn Homestay
+                            Nào?</h2>
+                        <p class="lead mb-4"
+                            style="color: #FBF5E6; font-size: 1.18rem; line-height: 1.7; font-weight: 400;">
+                            <strong style="color: #FFE89C;">SANG AI Assistant</strong> hỗ trợ lập lịch trình du lịch, đề
+                            xuất căn hộ theo ngân sách và tư vấn tiện nghi phù hợp nhất với nhóm của bạn chỉ trong 3
+                            giây.
                         </p>
-                        <button onclick="document.getElementById('aiWidgetToggle').click();" class="btn btn-gold btn-lg px-4 fs-6 shadow-lg fw-bold">
+                        <button onclick="document.getElementById('aiWidgetToggle').click();"
+                            class="btn btn-gold btn-lg px-4 fs-6 shadow-lg fw-bold">
                             <i class="bi bi-robot me-2"></i> TRÒ CHUYỆN CÙNG AI NGAY
                         </button>
                     </div>
                     <div class="col-lg-5 text-center mt-4 mt-lg-0">
-                        <img th:src="@{/images/homestays/homestay-dalat-1.jpg}" class="img-fluid rounded-main shadow-lg border border-warning border-3" style="max-height: 320px; object-fit: cover;" alt="AI Consultation">
+                        <img th:src="@{/images/homestays/homestay-dalat-1.jpg}"
+                            class="img-fluid rounded-main shadow-lg border border-warning border-3"
+                            style="max-height: 320px; object-fit: cover;" alt="AI Consultation">
                     </div>
                 </div>
             </div>
         </section>
     </div>
 </body>
+
 </html>
