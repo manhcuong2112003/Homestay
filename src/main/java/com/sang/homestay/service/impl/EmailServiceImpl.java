@@ -179,4 +179,68 @@ public class EmailServiceImpl implements EmailService {
 
         sendHtmlEmail(toEmail, subject, html, null, null);
     }
+
+    @Override
+    public boolean sendContactEmail(String senderName, String senderEmail, String senderPhone, String subject, String message) {
+        String safeName = escapeHtml(senderName);
+        String safeEmail = escapeHtml(senderEmail);
+        String safePhone = (senderPhone != null && !senderPhone.isBlank()) ? escapeHtml(senderPhone) : "Không cung cấp";
+        String safeSubject = (subject != null && !subject.isBlank()) ? escapeHtml(subject) : "Liên hệ hỗ trợ từ khách hàng";
+        String safeMessage = escapeHtml(message).replace("\n", "<br/>");
+
+        String mailSubject = "[SANG Homestay Liên Hệ] " + ((subject != null && !subject.isBlank()) ? subject.trim() : "Tin nhắn mới từ " + senderName.trim());
+        String bodyHtml = "<div style='font-family: Arial, sans-serif; padding: 20px; border: 1px solid #d4af37; border-radius: 10px; max-width: 600px; background-color: #ffffff;'>"
+                + "<h3 style='color: #0f2043; border-bottom: 2px solid #d4af37; padding-bottom: 10px; margin-top: 0;'>TIN NHẮN LIÊN HỆ TỪ KHÁCH HÀNG</h3>"
+                + "<table style='width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px;'>"
+                + "<tr><td style='padding: 6px 0; color: #64748B; width: 130px;'><b>Họ và tên:</b></td><td style='padding: 6px 0; color: #0f2043;'>" + safeName + "</td></tr>"
+                + "<tr><td style='padding: 6px 0; color: #64748B;'><b>Email khách:</b></td><td style='padding: 6px 0; color: #0f2043;'>" + safeEmail + "</td></tr>"
+                + "<tr><td style='padding: 6px 0; color: #64748B;'><b>Số điện thoại:</b></td><td style='padding: 6px 0; color: #0f2043;'>" + safePhone + "</td></tr>"
+                + "<tr><td style='padding: 6px 0; color: #64748B;'><b>Tiêu đề:</b></td><td style='padding: 6px 0; color: #0f2043;'>" + safeSubject + "</td></tr>"
+                + "</table>"
+                + "<div style='background: #f8fafc; border-left: 4px solid #d4af37; padding: 14px; border-radius: 6px; font-size: 14px; line-height: 1.6; color: #1e293b;'>"
+                + safeMessage
+                + "</div>"
+                + "<p style='font-size: 12px; color: #64748B; margin-top: 16px; margin-bottom: 0;'>Bạn có thể bấm <b>Trả lời (Reply)</b> trực tiếp email này để phản hồi tới <b>" + safeEmail + "</b>.</p>"
+                + "</div>";
+
+        try {
+            MimeMessage mimeMessage = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, false, "UTF-8");
+
+            jakarta.mail.internet.InternetAddress fromAddr = new jakarta.mail.internet.InternetAddress(fromEmail, "SANG Homestay Contact Form", "UTF-8");
+            helper.setFrom(fromAddr);
+            helper.setReplyTo(new jakarta.mail.internet.InternetAddress(senderEmail.trim(), senderName.trim(), "UTF-8"));
+
+            String primaryContactEmail = "buisang.14032003@gmail.com";
+            if (adminEmail != null && !adminEmail.isBlank() && !adminEmail.equalsIgnoreCase(primaryContactEmail)) {
+                helper.setTo(new String[]{primaryContactEmail, adminEmail});
+            } else {
+                helper.setTo(primaryContactEmail);
+            }
+
+            helper.setSubject(mailSubject);
+            String plainText = "Khách hàng: " + senderName + " (" + senderEmail + ", SĐT: " + safePhone + ")\n"
+                    + "Tiêu đề: " + ((subject != null && !subject.isBlank()) ? subject : "Liên hệ hỗ trợ") + "\n\n"
+                    + message;
+            helper.setText(plainText, "<!DOCTYPE html><html><head><meta charset='UTF-8'></head><body>" + bodyHtml + "</body></html>");
+
+            mailSender.send(mimeMessage);
+            log.info("CONTACT EMAIL SENT SUCCESSFULLY from {} to admin/contact", senderEmail);
+            return true;
+        } catch (Exception e) {
+            log.warn("FAILED TO SEND CONTACT SMTP EMAIL from {}: {}", senderEmail, e.getMessage());
+            log.info("=== FALLBACK CONTACT EMAIL ===\nFrom: {} <{}>\nPhone: {}\nSubject: {}\nMessage: {}\n==============================",
+                    senderName, senderEmail, safePhone, mailSubject, message);
+            return false;
+        }
+    }
+
+    private String escapeHtml(String input) {
+        if (input == null) return "";
+        return input.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&#39;");
+    }
 }

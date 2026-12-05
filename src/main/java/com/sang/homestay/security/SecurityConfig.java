@@ -48,6 +48,7 @@ public class SecurityConfig {
                                 "/images/**",
                                 "/uploads/**",
                                 "/api/chat",
+                                "/api/contact/**",
                                 "/about",
                                 "/promotions",
                                 "/error")

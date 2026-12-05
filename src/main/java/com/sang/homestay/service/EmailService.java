@@ -9,4 +9,5 @@ public interface EmailService {
     void sendAdminPasswordChangedEmail(String toEmail, String fullName, String newPassword);
     void sendAdminNotificationEmail(String subject, String detailsHtml);
     void sendVipUpgradeEmail(String toEmail, String fullName, String newRank);
+    boolean sendContactEmail(String senderName, String senderEmail, String senderPhone, String subject, String message);
 }
