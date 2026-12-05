@@ -15,9 +15,9 @@
             </a>
 
             <!-- Admin Email Contact Button -->
-            <button type="button" class="floating-dock-btn mail-btn border-0" data-bs-toggle="modal" data-bs-target="#contactAdminModal" title="Gửi Mail Admin (buisang.14032003@gmail.com)">
+            <a href="mailto:buisang.14032003@gmail.com?subject=Li%C3%AAn%20h%E1%BB%87%20h%E1%BB%97%20tr%E1%BB%A3%20-%20SANG%20Homestay" class="floating-dock-btn mail-btn js-smart-email" title="Gửi Mail Admin (buisang.14032003@gmail.com)">
                 <i class="bi bi-envelope-fill"></i>
-            </button>
+            </a>
 
             <!-- Floating AI Assistant Button -->
             <button id="aiWidgetToggle" class="floating-dock-btn ai-btn" title="Tư Vấn AI SANG Homestay">
@@ -69,62 +69,6 @@
                 <button type="button" id="aiChatSendBtn" class="btn btn-gold btn-sm rounded-circle px-2">
                     <i class="bi bi-send-fill"></i>
                 </button>
-            </div>
-        </div>
-
-        <!-- In-App Contact Admin / Staff Modal (Works on PC & Mobile without Outlook/Gmail app) -->
-        <div class="modal fade" id="contactAdminModal" tabindex="-1" aria-labelledby="contactAdminModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                    <div class="modal-header text-white border-0" style="background: linear-gradient(135deg, #0f2043 0%, #1d3557 100%);">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-envelope-paper-heart-fill text-warning fs-4"></i>
-                            <div>
-                                <h5 class="modal-title fw-bold mb-0" id="contactAdminModalLabel">Gửi Email Hỗ Trợ</h5>
-                                <div class="small opacity-75">Liên hệ trực tiếp Admin &amp; Nhân viên SANG Homestay</div>
-                            </div>
-                        </div>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
-                    </div>
-                    <form id="contactAdminForm" novalidate>
-                        <div class="modal-body p-4">
-                            <div id="contactFormAlert" class="alert d-none small py-2 px-3 mb-3" role="alert"></div>
-                            <div class="row g-3">
-                                <div class="col-12 col-sm-6">
-                                    <label for="contactName" class="form-label small fw-bold text-navy mb-1">Họ và tên <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control form-control-sm rounded-3" id="contactName" name="name" placeholder="Nguyễn Văn A" required>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <label for="contactPhone" class="form-label small fw-bold text-navy mb-1">Số điện thoại</label>
-                                    <input type="tel" class="form-control form-control-sm rounded-3" id="contactPhone" name="phone" placeholder="09xx xxx xxx">
-                                </div>
-                                <div class="col-12">
-                                    <label for="contactEmail" class="form-label small fw-bold text-navy mb-1">Email của bạn <span class="text-danger">*</span></label>
-                                    <input type="email" class="form-control form-control-sm rounded-3" id="contactEmail" name="email" placeholder="email@example.com" required>
-                                </div>
-                                <div class="col-12">
-                                    <label for="contactSubject" class="form-label small fw-bold text-navy mb-1">Tiêu đề</label>
-                                    <input type="text" class="form-control form-control-sm rounded-3" id="contactSubject" name="subject" placeholder="VD: Tư vấn đặt phòng Đà Lạt cuối tuần">
-                                </div>
-                                <div class="col-12">
-                                    <label for="contactMessage" class="form-label small fw-bold text-navy mb-1">Nội dung tin nhắn <span class="text-danger">*</span></label>
-                                    <textarea class="form-control form-control-sm rounded-3" id="contactMessage" name="message" rows="4" placeholder="Nhập câu hỏi hoặc yêu cầu hỗ trợ của bạn..." required></textarea>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer bg-light border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3">
-                            <div class="d-flex align-items-center gap-2 small text-muted">
-                                <span id="adminEmailText">buisang.14032003@gmail.com</span>
-                                <button type="button" id="copyAdminEmailBtn" class="btn btn-outline-secondary btn-sm py-0 px-2 rounded-pill" title="Sao chép địa chỉ email">
-                                    <i class="bi bi-clipboard"></i>
-                                </button>
-                            </div>
-                            <button type="submit" id="contactSubmitBtn" class="btn btn-gold btn-sm fw-bold px-4 py-2 rounded-pill">
-                                <i class="bi bi-send-fill me-1"></i> Gửi Email
-                            </button>
-                        </div>
-                    </form>
-                </div>
             </div>
         </div>
     </div>

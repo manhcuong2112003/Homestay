@@ -107,81 +107,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // In-App Contact Admin Email Modal Handler
-    const contactForm = document.getElementById('contactAdminForm');
-    const contactAlert = document.getElementById('contactFormAlert');
-    const contactSubmitBtn = document.getElementById('contactSubmitBtn');
-    const copyAdminEmailBtn = document.getElementById('copyAdminEmailBtn');
-
-    if (copyAdminEmailBtn) {
-        copyAdminEmailBtn.addEventListener('click', () => {
-            const emailText = document.getElementById('adminEmailText')?.textContent?.trim() || 'buisang.14032003@gmail.com';
-            const markCopied = () => {
-                copyAdminEmailBtn.innerHTML = '<i class="bi bi-check-lg text-success"></i>';
-                setTimeout(() => {
-                    copyAdminEmailBtn.innerHTML = '<i class="bi bi-clipboard"></i>';
-                }, 1800);
-            };
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(emailText).then(markCopied).catch(() => {});
-            } else {
-                const tmp = document.createElement('textarea');
-                tmp.value = emailText;
-                tmp.style.position = 'fixed';
-                tmp.style.opacity = '0';
-                document.body.appendChild(tmp);
-                tmp.select();
-                try {
-                    document.execCommand('copy');
-                    markCopied();
-                } catch (_) {}
-                document.body.removeChild(tmp);
-            }
-        });
-    }
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (contactAlert) {
-                contactAlert.className = 'alert d-none small py-2 px-3 mb-3';
-                contactAlert.textContent = '';
-            }
-
-            const payload = {
-                name: document.getElementById('contactName')?.value?.trim() || '',
-                phone: document.getElementById('contactPhone')?.value?.trim() || '',
-                email: document.getElementById('contactEmail')?.value?.trim() || '',
-                subject: document.getElementById('contactSubject')?.value?.trim() || '',
-                message: document.getElementById('contactMessage')?.value?.trim() || ''
-            };
-
-            const originalBtnHtml = contactSubmitBtn.innerHTML;
-            contactSubmitBtn.disabled = true;
-            contactSubmitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Đang gửi...';
-
-            try {
-                const res = await fetch('/api/contact/send', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (res.ok && data.success) {
-                    contactAlert.className = 'alert alert-success small py-2 px-3 mb-3';
-                    contactAlert.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> ' + (data.message || 'Gửi email thành công!');
-                    contactForm.reset();
-                } else {
-                    contactAlert.className = 'alert alert-danger small py-2 px-3 mb-3';
-                    contactAlert.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + (data.message || 'Không thể gửi email.');
-                }
-            } catch (err) {
-                contactAlert.className = 'alert alert-danger small py-2 px-3 mb-3';
-                contactAlert.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> Lỗi kết nối máy chủ. Vui lòng thử lại.';
-            } finally {
-                contactSubmitBtn.disabled = false;
-                contactSubmitBtn.innerHTML = originalBtnHtml;
-            }
-        });
+    // Smart Email Link: Mobile -> native mailto: (Gmail/Apple Mail app), Desktop -> Gmail Web Compose
+    const smartEmailLinks = document.querySelectorAll('.js-smart-email');
+    if (smartEmailLinks.length > 0) {
+        const isMobile = /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (!isMobile) {
+            const gmailComposeUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=buisang.14032003@gmail.com&su='
+                + encodeURIComponent('Liên hệ hỗ trợ - SANG Homestay');
+            smartEmailLinks.forEach(link => {
+                link.setAttribute('href', gmailComposeUrl);
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            });
+        }
     }
 });
